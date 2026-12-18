@@ -658,23 +658,32 @@ async function renderInstagramFeed() {
 }
 
 // ==========================================
-// 13. ANIMATED GLOBAL EXPORT WORLD MAP
+// 13. EDITORIAL GLOBAL EXPORT ATLAS (D3)
 // ==========================================
 const EXPORT_ORIGIN = {
     coords: [109.20, -7.42], // Karanglewas, Banyumas, Indonesia
     iso: '360',
-    label: { id: 'Indonesia (CoSweet)', en: 'Indonesia (CoSweet)' }
+    coordLabel: '07°25′S 109°12′E'
 };
 
+// Non-overlapping cubic Bezier control-point offsets (in normalized dx/dy space)
+// Upper fan (above Europe): USA -> New Jersey
+// Mid ray: France
+// Lower maritime fan (Indian Ocean -> South Atlantic): Dominica -> Mexico
+// Southeast rays: Australia -> New Zealand
 const EXPORT_DESTINATIONS = [
     {
         id: 'usa',
+        num: '01',
+        code: 'US',
         iso: '840',
-        flag: '🇺🇸',
-        coords: [-104.0, 39.5],
-        labelOffset: { dx: -10, dy: -10, anchor: 'end' },
-        arcLift: 0.28,
-        dur: '4.6s',
+        coords: [-103.5, 39.8],
+        coordLabel: '39.8°N 103.5°W',
+        labelOffset: { dx: -16, dy: -22, anchor: 'end' },
+        leader: true,
+        c1: [725, 22],
+        c2: [355, 8],
+        dur: '6.2s',
         delay: '0s',
         name: { id: 'Amerika Serikat', en: 'United States' },
         region: { id: 'Amerika Utara', en: 'North America' },
@@ -685,15 +694,19 @@ const EXPORT_DESTINATIONS = [
     },
     {
         id: 'newjersey',
+        num: '02',
+        code: 'NJ',
         iso: '840',
-        flag: '🇺🇸',
         coords: [-74.41, 40.06],
-        labelOffset: { dx: 10, dy: -6, anchor: 'start' },
-        arcLift: 0.34,
-        dur: '4.2s',
-        delay: '0.6s',
-        name: { id: 'New Jersey', en: 'New Jersey (USA)' },
-        region: { id: 'Pantai Timur AS', en: 'US East Coast Hub' },
+        coordLabel: '40.1°N 74.4°W',
+        labelOffset: { dx: 16, dy: 14, anchor: 'start' },
+        leader: true,
+        c1: [690, 74],
+        c2: [440, 48],
+        dur: '5.8s',
+        delay: '1.1s',
+        name: { id: 'New Jersey', en: 'New Jersey' },
+        region: { id: 'Hub Pantai Timur AS', en: 'US East Coast Hub' },
         desc: {
             id: 'Hub pelabuhan dan distribusi utama pantai timur Amerika Serikat untuk pasokan bulk & kontainer CoSweet.',
             en: 'Key US East Coast port and distribution hub handling bulk & container shipments of CoSweet.'
@@ -701,15 +714,19 @@ const EXPORT_DESTINATIONS = [
     },
     {
         id: 'mexico',
+        num: '03',
+        code: 'MX',
         iso: '484',
-        flag: '🇲🇽',
         coords: [-102.55, 23.63],
-        labelOffset: { dx: -10, dy: 14, anchor: 'end' },
-        arcLift: 0.20,
-        dur: '4.8s',
-        delay: '1.2s',
+        coordLabel: '23.6°N 102.6°W',
+        labelOffset: { dx: -18, dy: 14, anchor: 'end' },
+        leader: true,
+        c1: [625, 428],
+        c2: [310, 390],
+        dur: '6.6s',
+        delay: '2.2s',
         name: { id: 'Meksiko', en: 'Mexico' },
-        region: { id: 'Amerika Utara / Latin', en: 'North / Latin America' },
+        region: { id: 'Amerika Latin', en: 'Latin America' },
         desc: {
             id: 'Pengiriman ekspor dalam kemasan palet khusus berlabel Azúcar de Coco untuk distributor pangan organik.',
             en: 'Palletized export shipments labeled Azúcar de Coco tailored for organic food distributors.'
@@ -717,13 +734,17 @@ const EXPORT_DESTINATIONS = [
     },
     {
         id: 'dominica',
+        num: '04',
+        code: 'DM',
         iso: '214',
-        flag: '🇩🇲',
         coords: [-61.37, 15.41],
-        labelOffset: { dx: 10, dy: 12, anchor: 'start' },
-        arcLift: 0.22,
-        dur: '4.4s',
-        delay: '1.8s',
+        coordLabel: '15.4°N 61.4°W',
+        labelOffset: { dx: 16, dy: 12, anchor: 'start' },
+        leader: true,
+        c1: [640, 365],
+        c2: [420, 325],
+        dur: '5.9s',
+        delay: '3.0s',
         name: { id: 'Dominika', en: 'Dominica' },
         region: { id: 'Karibia', en: 'Caribbean' },
         desc: {
@@ -733,13 +754,17 @@ const EXPORT_DESTINATIONS = [
     },
     {
         id: 'france',
+        num: '05',
+        code: 'FR',
         iso: '250',
-        flag: '🇫🇷',
         coords: [2.21, 46.23],
-        labelOffset: { dx: 0, dy: -12, anchor: 'middle' },
-        arcLift: 0.30,
-        dur: '3.6s',
-        delay: '0.4s',
+        coordLabel: '46.2°N 2.2°E',
+        labelOffset: { dx: -14, dy: -14, anchor: 'end' },
+        leader: true,
+        c1: [680, 212],
+        c2: [575, 165],
+        dur: '4.6s',
+        delay: '0.6s',
         name: { id: 'Prancis', en: 'France' },
         region: { id: 'Eropa', en: 'Europe' },
         desc: {
@@ -749,13 +774,17 @@ const EXPORT_DESTINATIONS = [
     },
     {
         id: 'australia',
+        num: '06',
+        code: 'AU',
         iso: '036',
-        flag: '🇦🇺',
         coords: [134.50, -25.27],
-        labelOffset: { dx: 0, dy: 18, anchor: 'middle' },
-        arcLift: -0.25,
-        dur: '2.6s',
-        delay: '0.9s',
+        coordLabel: '25.3°S 134.5°E',
+        labelOffset: { dx: 0, dy: 16, anchor: 'middle' },
+        leader: false,
+        c1: [806, 338],
+        c2: [822, 355],
+        dur: '3.6s',
+        delay: '1.6s',
         name: { id: 'Australia', en: 'Australia' },
         region: { id: 'Oseania', en: 'Oceania' },
         desc: {
@@ -765,13 +794,17 @@ const EXPORT_DESTINATIONS = [
     },
     {
         id: 'newzealand',
+        num: '07',
+        code: 'NZ',
         iso: '554',
-        flag: '🇳🇿',
-        coords: [174.88, -40.90],
-        labelOffset: { dx: -8, dy: 16, anchor: 'end' },
-        arcLift: -0.28,
-        dur: '3.0s',
-        delay: '1.5s',
+        coords: [172.5, -41.5],
+        coordLabel: '41.5°S 172.5°E',
+        labelOffset: { dx: -14, dy: 16, anchor: 'end' },
+        leader: true,
+        c1: [788, 412],
+        c2: [855, 442],
+        dur: '4.1s',
+        delay: '2.6s',
         name: { id: 'New Zealand', en: 'New Zealand' },
         region: { id: 'Oseania', en: 'Oceania' },
         desc: {
@@ -782,79 +815,82 @@ const EXPORT_DESTINATIONS = [
 ];
 
 let selectedExportId = null;
-let exportMapProjected = {};
 
 function renderExportMapChips() {
     const container = document.getElementById('export-map-chips');
     if (!container) return;
 
-    const dict = getDict(currentLang);
-    const allLabel = dict.mapAllRoutes || 'Semua Rute';
+    container.innerHTML = EXPORT_DESTINATIONS.map(dest => {
+        const isActive = selectedExportId === dest.id;
+        const isDimmed = selectedExportId !== null && !isActive;
+        return `
+            <button type="button"
+                onclick="selectExportDestination('${dest.id}')"
+                onmouseenter="highlightExportRoute('${dest.id}')"
+                onmouseleave="highlightExportRoute(selectedExportId)"
+                class="map-index-item ${isActive ? 'active' : ''} ${isDimmed ? 'is-dimmed' : ''}">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="idx-num font-mono text-[10px] tracking-[0.18em]">${dest.num}</span>
+                    <span class="font-mono text-[10px] tracking-[0.14em] text-cream/40">${dest.code}</span>
+                </div>
+                <div class="idx-name text-xs sm:text-[13px] font-semibold text-cream leading-snug transition-colors">
+                    ${dest.name[currentLang] || dest.name.id}
+                </div>
+                <div class="text-[11px] text-cream/50 mt-0.5 leading-snug">
+                    ${dest.region[currentLang] || dest.region.id}
+                </div>
+            </button>
+        `;
+    }).join('');
 
-    const allChip = `
-        <button type="button" onclick="selectExportDestination(null)"
-            class="map-chip ${selectedExportId === null ? 'active' : ''} px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
-            <i class="fa-solid fa-globe text-[11px]"></i> ${allLabel}
-        </button>`;
-
-    const destChips = EXPORT_DESTINATIONS.map(dest => `
-        <button type="button"
-            onclick="selectExportDestination('${dest.id}')"
-            onmouseenter="highlightExportRoute('${dest.id}')"
-            onmouseleave="highlightExportRoute(selectedExportId)"
-            class="map-chip ${selectedExportId === dest.id ? 'active' : ''} px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
-            <span>${dest.flag}</span>
-            <span>${dest.name[currentLang] || dest.name.id}</span>
-        </button>
-    `).join('');
-
-    container.innerHTML = allChip + destChips;
+    updateReadoutBar(selectedExportId);
 }
 
 function updateExportMapLabels() {
     EXPORT_DESTINATIONS.forEach(dest => {
         const labelEl = document.getElementById(`map-label-${dest.id}`);
         if (labelEl) {
-            labelEl.textContent = dest.name[currentLang] || dest.name.id;
+            labelEl.textContent = (dest.name[currentLang] || dest.name.id).toUpperCase();
         }
     });
-    if (selectedExportId) {
-        showExportTooltip(selectedExportId);
-    }
+    const dict = getDict(currentLang);
+    const originTitle = document.getElementById('map-origin-label');
+    if (originTitle) originTitle.textContent = dict.mapOriginLabel || 'INDONESIA';
+    const originSub = document.getElementById('map-origin-sub');
+    if (originSub) originSub.textContent = dict.mapOriginSub || 'Banyumas · Asal';
+
+    updateReadoutBar(selectedExportId);
 }
 
-function selectExportDestination(destId) {
-    selectedExportId = (selectedExportId === destId) ? null : destId;
-    renderExportMapChips();
-    highlightExportRoute(selectedExportId);
-}
+function updateReadoutBar(destId) {
+    const metaEl = document.getElementById('readout-meta');
+    const descEl = document.getElementById('readout-desc');
+    const resetBtn = document.getElementById('readout-reset-btn');
+    if (!metaEl || !descEl) return;
 
-function showExportTooltip(destId) {
-    const tooltip = document.getElementById('export-map-tooltip');
-    const stage = document.getElementById('export-map-stage');
-    if (!tooltip || !stage) return;
+    const dict = getDict(currentLang);
 
     if (!destId) {
-        tooltip.classList.add('hidden');
+        metaEl.textContent = `00 · ${dict.mapOriginLabel || 'INDONESIA'} → GLOBAL`;
+        descEl.textContent = dict.mapDefaultNote || 'Menampilkan seluruh rute ekspor aktif dari Karanglewas, Banyumas, Indonesia.';
+        if (resetBtn) resetBtn.classList.add('hidden');
         return;
     }
 
     const dest = EXPORT_DESTINATIONS.find(d => d.id === destId);
-    const pt = exportMapProjected[destId];
-    if (!dest || !pt) return;
+    if (!dest) return;
 
-    document.getElementById('tooltip-flag').textContent = dest.flag;
-    document.getElementById('tooltip-title').textContent = dest.name[currentLang] || dest.name.id;
-    document.getElementById('tooltip-region').textContent = dest.region[currentLang] || dest.region.id;
-    document.getElementById('tooltip-desc').textContent = dest.desc[currentLang] || dest.desc.id;
+    metaEl.textContent = `${dest.num} · ${(dest.name[currentLang] || dest.name.id).toUpperCase()} · ${dest.coordLabel}`;
+    descEl.textContent = dest.desc[currentLang] || dest.desc.id;
+    if (resetBtn) {
+        resetBtn.classList.toggle('hidden', selectedExportId === null);
+    }
+}
 
-    // Posisi relatif dalam persen berdasarkan viewBox 1000x500
-    const leftPct = (pt[0] / 1000) * 100;
-    const topPct = (pt[1] / 500) * 100;
-
-    tooltip.style.left = leftPct > 65 ? `${Math.max(4, leftPct - 26)}%` : `${Math.min(72, leftPct + 2.5)}%`;
-    tooltip.style.top = topPct > 62 ? `${Math.max(5, topPct - 28)}%` : `${Math.min(68, topPct + 3)}%`;
-    tooltip.classList.remove('hidden');
+function selectExportDestination(destId) {
+    selectedExportId = (destId && selectedExportId === destId) ? null : destId;
+    renderExportMapChips();
+    highlightExportRoute(selectedExportId);
 }
 
 function highlightExportRoute(destId) {
@@ -872,6 +908,7 @@ function highlightExportRoute(destId) {
 
     pins.forEach(p => {
         const id = p.getAttribute('data-dest');
+        p.classList.toggle('is-active', Boolean(destId && id === destId));
         p.classList.toggle('is-dimmed', Boolean(destId && id !== destId));
     });
 
@@ -880,7 +917,7 @@ function highlightExportRoute(destId) {
         c.classList.toggle('is-highlighted', Boolean(activeDest && iso === activeDest.iso));
     });
 
-    showExportTooltip(destId);
+    updateReadoutBar(destId);
 }
 
 window.selectExportDestination = selectExportDestination;
@@ -895,7 +932,7 @@ async function initExportWorldMap() {
 
     // Tunggu d3 & topojson selesai dimuat (karena defer)
     let tries = 0;
-    while ((typeof d3 === 'undefined' || typeof topojson === 'undefined') && tries < 40) {
+    while ((typeof d3 === 'undefined' || typeof topojson === 'undefined') && tries < 50) {
         await new Promise(r => setTimeout(r, 100));
         tries++;
     }
@@ -904,39 +941,28 @@ async function initExportWorldMap() {
     try {
         const worldData = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
         const countries = topojson.feature(worldData, worldData.objects.countries).features
-            .filter(f => String(f.id) !== '010'); // Hilangkan Antartika agar fokus & proporsional
+            .filter(f => String(f.id) !== '010');
 
         const width = 1000;
         const height = 500;
 
+        // Proyeksi Natural Earth dengan headroom rapi untuk rute lengkung utara
         const projection = d3.geoNaturalEarth1()
-            .scale(182)
-            .translate([width / 2, height / 2 + 22]);
+            .rotate([-10, 0])
+            .scale(180)
+            .translate([width / 2, 290]);
 
         const pathGen = d3.geoPath(projection);
         const svg = d3.select(svgEl);
         svg.selectAll('*').remove();
 
-        // Defs: Glow filter untuk partikel & titik asal
-        const defs = svg.append('defs');
-        const glow = defs.append('filter')
-            .attr('id', 'export-glow')
-            .attr('x', '-50%').attr('y', '-50%')
-            .attr('width', '200%').attr('height', '200%');
-        glow.append('feGaussianBlur').attr('stdDeviation', '2.5').attr('result', 'blur');
-        const merge = glow.append('feMerge');
-        merge.append('feMergeNode').attr('in', 'blur');
-        merge.append('feMergeNode').attr('in', 'SourceGraphic');
-
-        // Graticule halus (garis lintang & bujur)
+        // Graticule kartografi ultra-halus
         svg.append('path')
-            .datum(d3.geoGraticule10())
+            .datum(d3.geoGraticule().step([30, 30])())
             .attr('d', pathGen)
-            .attr('fill', 'none')
-            .attr('stroke', 'rgba(255,255,255,0.04)')
-            .attr('stroke-width', 0.6);
+            .attr('class', 'map-graticule');
 
-        // Layer negara-negara dunia
+        // Layer negara-negara dunia (flat botanical ink)
         const targetIsos = new Set(EXPORT_DESTINATIONS.map(d => d.iso));
         svg.append('g')
             .selectAll('path')
@@ -949,56 +975,48 @@ async function initExportWorldMap() {
                 if (iso === EXPORT_ORIGIN.iso) return 'map-country is-origin';
                 if (targetIsos.has(iso)) return 'map-country is-export-target';
                 return 'map-country';
+            })
+            .on('mouseenter', function (e, d) {
+                const iso = String(d.id).padStart(3, '0');
+                const match = EXPORT_DESTINATIONS.find(dest => dest.iso === iso);
+                if (match && !selectedExportId) highlightExportRoute(match.id);
+            })
+            .on('mouseleave', () => {
+                if (!selectedExportId) highlightExportRoute(null);
             });
 
         const originPt = projection(EXPORT_ORIGIN.coords);
         const routesLayer = svg.append('g').attr('class', 'export-routes-layer');
         const pinsLayer = svg.append('g').attr('class', 'export-pins-layer');
         const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const dict = getDict(currentLang);
 
-        // Gambar garis lengkung beranimasi dari Indonesia ke tiap negara tujuan
-        EXPORT_DESTINATIONS.forEach(dest => {
+        // Gambar rute lengkung terpisah & rapi dari Indonesia ke setiap tujuan
+        EXPORT_DESTINATIONS.forEach((dest, idx) => {
             const destPt = projection(dest.coords);
             if (!originPt || !destPt) return;
-            exportMapProjected[dest.id] = destPt;
 
-            const dx = destPt[0] - originPt[0];
-            const dy = destPt[1] - originPt[1];
-            const dist = Math.hypot(dx, dy);
-            const midX = (originPt[0] + destPt[0]) / 2;
-            const midY = (originPt[1] + destPt[1]) / 2 - dist * (dest.arcLift || 0.25);
-
-            const arcD = `M ${originPt[0].toFixed(1)},${originPt[1].toFixed(1)} Q ${midX.toFixed(1)},${midY.toFixed(1)} ${destPt[0].toFixed(1)},${destPt[1].toFixed(1)}`;
-            const routePathId = `route-path-${dest.id}`;
+            const arcD = `M ${originPt[0].toFixed(1)},${originPt[1].toFixed(1)} C ${dest.c1[0]},${dest.c1[1]} ${dest.c2[0]},${dest.c2[1]} ${destPt[0].toFixed(1)},${destPt[1].toFixed(1)}`;
 
             const routeGroup = routesLayer.append('g')
                 .attr('class', 'export-route-group')
                 .attr('data-dest', dest.id);
 
-            // Garis dasar lembut
-            routeGroup.append('path')
-                .attr('id', routePathId)
-                .attr('d', arcD)
-                .attr('class', 'export-route-base');
-
-            // Garis putus-putus mengalir dari Indonesia ke negara tujuan
+            // Garis dasar tipis yang tergambar otomatis dari Indonesia -> tujuan
             routeGroup.append('path')
                 .attr('d', arcD)
-                .attr('class', 'export-route-flow');
+                .attr('pathLength', '1')
+                .style('transition-delay', `${idx * 90}ms`)
+                .attr('class', 'export-route-base export-route-draw');
 
-            // Partikel cahaya emas bergerak sepanjang kurva dari Indonesia -> Negara Tujuan
+            // Pulsa cahaya emas halus & elegan mengalir sepanjang rute
             if (!reducedMotion) {
-                const traveler = routeGroup.append('circle')
-                    .attr('r', 3.4)
-                    .attr('fill', '#fff4cc')
-                    .attr('filter', 'url(#export-glow)');
-
-                const motion = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
-                motion.setAttribute('dur', dest.dur);
-                motion.setAttribute('begin', dest.delay);
-                motion.setAttribute('repeatCount', 'indefinite');
-                motion.setAttribute('path', arcD);
-                traveler.node().appendChild(motion);
+                routeGroup.append('path')
+                    .attr('d', arcD)
+                    .attr('pathLength', '1')
+                    .style('animation-duration', dest.dur)
+                    .style('animation-delay', `-${dest.delay}`)
+                    .attr('class', 'export-route-flow');
             }
 
             // Pin Negara Tujuan
@@ -1013,20 +1031,29 @@ async function initExportWorldMap() {
                     selectExportDestination(dest.id);
                 });
 
-            pinG.append('circle')
-                .attr('r', 5)
-                .attr('fill', 'none')
-                .attr('stroke', '#f6c453')
-                .attr('stroke-width', 1.5)
-                .attr('class', 'map-ping-ring');
+            // Hairline leader line dari titik menuju label di ruang kosong
+            if (dest.leader) {
+                const lx = dest.labelOffset.anchor === 'end'
+                    ? dest.labelOffset.dx + 4
+                    : dest.labelOffset.dx - 4;
+                const ly = dest.labelOffset.dy - 3;
+                pinG.append('line')
+                    .attr('x1', 0)
+                    .attr('y1', 0)
+                    .attr('x2', lx)
+                    .attr('y2', ly)
+                    .attr('class', 'map-leader');
+            }
 
+            // Titik destinasi kecil & tajam (editorial)
             pinG.append('circle')
-                .attr('r', 4.5)
-                .attr('fill', '#c68e17')
-                .attr('stroke', '#fdfbf7')
-                .attr('stroke-width', 1.6);
+                .attr('r', 3.4)
+                .attr('class', 'pin-core')
+                .attr('fill', '#f2d282')
+                .attr('stroke', '#182914')
+                .attr('stroke-width', 1.4);
 
-            // Area klik lebih lebar agar nyaman di HP
+            // Area sentuh lebar agar nyaman di HP
             pinG.append('circle')
                 .attr('r', 14)
                 .attr('fill', 'transparent');
@@ -1037,39 +1064,53 @@ async function initExportWorldMap() {
                 .attr('y', dest.labelOffset.dy)
                 .attr('text-anchor', dest.labelOffset.anchor)
                 .attr('class', 'map-label')
-                .text(dest.name[currentLang] || dest.name.id);
+                .text((dest.name[currentLang] || dest.name.id).toUpperCase());
         });
 
-        // Pin Asal: Indonesia (Karanglewas, Banyumas)
+        // Pin Asal: Indonesia (Karanglewas, Banyumas) dengan leader ke ruang Pasifik Barat (bebas tabrakan rute)
         if (originPt) {
             const originG = pinsLayer.append('g')
                 .attr('transform', `translate(${originPt[0].toFixed(1)}, ${originPt[1].toFixed(1)})`);
 
-            originG.append('circle')
-                .attr('r', 7)
+            originG.append('polyline')
+                .attr('points', '0,0 24,-22 64,-22')
                 .attr('fill', 'none')
-                .attr('stroke', '#ffe08a')
-                .attr('stroke-width', 2)
-                .attr('class', 'map-origin-ring');
+                .attr('class', 'map-leader')
+                .style('stroke', 'rgba(242, 210, 130, 0.72)');
+
+            if (!reducedMotion) {
+                originG.append('circle')
+                    .attr('r', 6)
+                    .attr('fill', 'none')
+                    .attr('stroke', '#f2d282')
+                    .attr('stroke-width', 1.1)
+                    .attr('class', 'map-origin-ring');
+            }
 
             originG.append('circle')
-                .attr('r', 6.5)
-                .attr('fill', '#e0a01c')
-                .attr('stroke', '#ffffff')
-                .attr('stroke-width', 2.2)
-                .attr('filter', 'url(#export-glow)');
+                .attr('r', 4.6)
+                .attr('fill', '#d99b1a')
+                .attr('stroke', '#fdfbf7')
+                .attr('stroke-width', 1.6);
 
             originG.append('text')
-                .attr('x', 0)
-                .attr('y', -14)
-                .attr('text-anchor', 'middle')
-                .attr('class', 'map-label')
-                .style('fill', '#ffe08a')
-                .style('font-size', '11.5px')
-                .text('🇮🇩 Indonesia');
+                .attr('id', 'map-origin-label')
+                .attr('x', 69)
+                .attr('y', -20)
+                .attr('text-anchor', 'start')
+                .attr('class', 'map-label is-origin')
+                .text(dict.mapOriginLabel || 'INDONESIA');
+
+            originG.append('text')
+                .attr('id', 'map-origin-sub')
+                .attr('x', 69)
+                .attr('y', -9)
+                .attr('text-anchor', 'start')
+                .attr('class', 'map-sublabel')
+                .text(dict.mapOriginSub || 'Banyumas · Asal');
         }
 
-        // Klik di area kosong peta untuk reset filter
+        // Klik area kosong untuk reset
         svg.on('click', () => {
             if (selectedExportId !== null) {
                 selectExportDestination(null);
@@ -1077,6 +1118,20 @@ async function initExportWorldMap() {
         });
 
         if (loadingEl) loadingEl.classList.add('hidden');
+
+        // Animasi garis tergambar saat section masuk layar
+        const triggerDraw = () => svgEl.classList.add('is-drawn');
+        if ('IntersectionObserver' in window) {
+            const obs = new IntersectionObserver((entries) => {
+                if (entries.some(e => e.isIntersecting)) {
+                    requestAnimationFrame(triggerDraw);
+                    obs.disconnect();
+                }
+            }, { threshold: 0.2 });
+            obs.observe(svgEl);
+        } else {
+            triggerDraw();
+        }
     } catch (err) {
         if (loadingEl) {
             loadingEl.innerHTML = '<span class="text-cream/70 text-xs">Peta ekspor tidak dapat dimuat saat offline.</span>';

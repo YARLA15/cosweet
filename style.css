@@ -258,94 +258,120 @@
 }
 
 /* ========================================================
-   ANIMATED GLOBAL EXPORT MAP
+   EDITORIAL GLOBAL EXPORT ATLAS
+   Flat botanical ink cartography — restrained, crisp, legible
    ======================================================== */
+.export-atlas-svg {
+    overflow: visible;
+}
+
+.map-graticule {
+    fill: none;
+    stroke: rgba(253, 251, 247, 0.045);
+    stroke-width: 0.5;
+}
+
 .map-country {
-    fill: #213819;
-    stroke: rgba(255, 255, 255, 0.14);
-    stroke-width: 0.6;
-    transition: fill 0.3s ease, stroke 0.3s ease;
+    fill: #23381d;
+    stroke: #182914;
+    stroke-width: 0.55;
+    transition: fill 0.35s ease, stroke 0.35s ease;
 }
 
 .map-country.is-origin {
-    fill: #d99b1a;
-    stroke: #fdfbf7;
-    stroke-width: 1;
+    fill: #c9942a;
+    stroke: #182914;
+    stroke-width: 0.7;
 }
 
 .map-country.is-export-target {
-    fill: #4e7a3b;
-    stroke: rgba(253, 251, 247, 0.35);
-    stroke-width: 0.85;
+    fill: #3e6132;
+    stroke: #182914;
+    stroke-width: 0.65;
 }
 
 .map-country.is-export-target:hover,
 .map-country.is-export-target.is-highlighted {
-    fill: #6da352;
-    stroke: #f6c453;
-    stroke-width: 1.2;
+    fill: #547d44;
+    stroke: #e5be67;
+    stroke-width: 0.9;
 }
 
+/* Hairline trade route base */
 .export-route-base {
     fill: none;
-    stroke: rgba(246, 196, 83, 0.22);
-    stroke-width: 1.5;
+    stroke: rgba(229, 190, 103, 0.34);
+    stroke-width: 1.05;
     stroke-linecap: round;
-    transition: opacity 0.3s ease, stroke 0.3s ease, stroke-width 0.3s ease;
+    transition: opacity 0.35s ease, stroke 0.35s ease, stroke-width 0.35s ease;
 }
 
+/* Initial draw-in stroke when atlas enters viewport */
+.export-route-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 1.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, stroke 0.35s ease, stroke-width 0.35s ease;
+}
+
+.export-atlas-svg.is-drawn .export-route-draw {
+    stroke-dashoffset: 0;
+}
+
+/* Delicate flowing gold comet pulse along each route */
 .export-route-flow {
     fill: none;
-    stroke: #f6c453;
-    stroke-width: 2;
+    stroke: #f4d68c;
+    stroke-width: 1.45;
     stroke-linecap: round;
-    stroke-dasharray: 6 10;
-    animation: routeDashFlow 2.4s linear infinite;
-    transition: opacity 0.3s ease, stroke-width 0.3s ease;
+    stroke-dasharray: 0.09 0.91;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition: opacity 0.5s ease 0.9s, stroke-width 0.3s ease;
+    animation: routePulseFlow 5.4s linear infinite;
+}
+
+.export-atlas-svg.is-drawn .export-route-flow {
+    opacity: 0.92;
 }
 
 .export-route-group.is-dimmed {
-    opacity: 0.16;
+    opacity: 0.14;
 }
 
 .export-route-group.is-active .export-route-base {
-    stroke: rgba(246, 196, 83, 0.55);
-    stroke-width: 2.4;
+    stroke: rgba(244, 214, 140, 0.72);
+    stroke-width: 1.75;
 }
 
 .export-route-group.is-active .export-route-flow {
-    stroke: #ffe08a;
-    stroke-width: 2.8;
+    stroke: #fff3cc;
+    stroke-width: 2.2;
+    opacity: 1 !important;
 }
 
-@keyframes routeDashFlow {
+@keyframes routePulseFlow {
     from {
-        stroke-dashoffset: 32;
+        stroke-dashoffset: 1;
     }
     to {
         stroke-dashoffset: 0;
     }
 }
 
-.map-ping-ring {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: mapPing 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
+/* Subtle cartographic radar ring */
 .map-origin-ring {
     transform-box: fill-box;
     transform-origin: center;
-    animation: mapPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    animation: mapPulseRing 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
-@keyframes mapPing {
+@keyframes mapPulseRing {
     0% {
-        transform: scale(0.8);
-        opacity: 0.9;
+        transform: scale(0.9);
+        opacity: 0.75;
     }
-    80%, 100% {
-        transform: scale(2.8);
+    100% {
+        transform: scale(2.6);
         opacity: 0;
     }
 }
@@ -356,42 +382,111 @@
 }
 
 .map-dest-pin.is-dimmed {
-    opacity: 0.3;
+    opacity: 0.25;
+}
+
+.map-dest-pin .pin-core {
+    transition: r 0.25s ease, fill 0.25s ease;
+}
+
+.map-dest-pin:hover .pin-core,
+.map-dest-pin.is-active .pin-core {
+    fill: #fff3cc;
+}
+
+.map-leader {
+    fill: none;
+    stroke: rgba(253, 251, 247, 0.36);
+    stroke-width: 0.7;
 }
 
 .map-label {
     font-family: 'Inter', sans-serif;
-    font-size: 10.5px;
-    font-weight: 700;
-    fill: #fdfbf7;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    fill: rgba(253, 251, 247, 0.88);
     paint-order: stroke;
-    stroke: #11200d;
-    stroke-width: 3px;
+    stroke: #182914;
+    stroke-width: 2.8px;
     stroke-linejoin: round;
     pointer-events: none;
     user-select: none;
 }
 
-.map-chip {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #fdfbf7;
-    transition: all 0.22s ease;
+.map-label.is-origin {
+    fill: #f2d282;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
 }
 
-.map-chip:hover,
-.map-chip.active {
-    background: #c68e17;
-    border-color: #f6c453;
-    color: #ffffff;
-    box-shadow: 0 4px 14px rgba(198, 142, 23, 0.35);
-    transform: translateY(-1px);
+.map-sublabel {
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    fill: rgba(242, 210, 130, 0.72);
+    paint-order: stroke;
+    stroke: #182914;
+    stroke-width: 2.5px;
+    stroke-linejoin: round;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Numbered Editorial Destination Index */
+.map-index-item {
+    border-top: 1px solid transparent;
+    padding-top: 0.65rem;
+    padding-bottom: 0.35rem;
+    text-align: left;
+    transition: border-color 0.25s ease, opacity 0.25s ease;
+    cursor: pointer;
+    background: transparent;
+}
+
+.map-index-item:hover,
+.map-index-item.active {
+    border-top-color: #d9b25a;
+}
+
+.map-index-item.is-dimmed {
+    opacity: 0.45;
+}
+
+.map-index-item .idx-num {
+    color: rgba(217, 178, 90, 0.82);
+    font-variant-numeric: tabular-nums;
+}
+
+.map-index-item.active .idx-name,
+.map-index-item:hover .idx-name {
+    color: #f2d282;
+}
+
+@media (max-width: 640px) {
+    .map-label {
+        font-size: 11px;
+    }
+    .map-label.is-origin {
+        font-size: 11.5px;
+    }
+    .map-sublabel {
+        font-size: 9px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .export-route-draw {
+        stroke-dashoffset: 0 !important;
+        transition: none !important;
+    }
     .export-route-flow,
-    .map-ping-ring,
     .map-origin-ring {
-        animation: none;
+        animation: none !important;
+    }
+    .export-atlas-svg .export-route-flow {
+        opacity: 0 !important;
     }
 }

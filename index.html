@@ -480,81 +480,67 @@
         </div>
     </section>
 
-    <!-- Global Export Reach Animated Map Section -->
-    <section id="export-map" class="py-20 md:py-24 bg-[#192c13] text-cream relative overflow-hidden">
-        <!-- Ambient Radial Glow -->
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(198,142,23,0.12),transparent_65%)] pointer-events-none"></div>
-        <div class="absolute -top-24 -left-24 w-96 h-96 bg-sage/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-caramel/10 rounded-full blur-3xl pointer-events-none"></div>
-
+    <!-- Global Export Reach Animated Map Section (Editorial Atlas) -->
+    <section id="export-map" class="py-20 md:py-28 bg-[#182914] text-cream relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <!-- Header -->
-            <div class="text-center max-w-3xl mx-auto mb-10 md:mb-12 reveal-on-scroll">
-                <span class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.35em] font-semibold text-caramel mb-3">
-                    <i class="fa-solid fa-earth-americas"></i>
-                    <span data-i18n="mapEyebrow">Jangkauan Ekspor Global</span>
-                </span>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-white mb-4 leading-tight" data-i18n="mapTitle">
-                    Dari Banyumas, Indonesia Menuju Pasar Dunia
-                </h2>
-                <div class="w-20 h-1.5 rounded-full bg-caramel mx-auto mb-5"></div>
-                <p class="text-cream/80 text-base md:text-lg leading-relaxed" data-i18n="mapDesc">
-                    Gula kelapa organik CoSweet telah dipercaya dan diekspor secara berkelanjutan ke berbagai negara di Amerika, Eropa, Karibia, hingga Oseania.
-                </p>
-            </div>
-
-            <!-- Stats Strip -->
-            <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-2xl mx-auto mb-8 reveal-on-scroll">
-                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-3.5 sm:p-5 text-center">
-                    <p class="text-2xl sm:text-3xl font-heading font-bold text-caramel">7+</p>
-                    <p class="text-[11px] sm:text-xs text-cream/75 mt-1 font-medium" data-i18n="mapStatCountries">Destinasi Ekspor</p>
-                </div>
-                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-3.5 sm:p-5 text-center">
-                    <p class="text-2xl sm:text-3xl font-heading font-bold text-caramel">4</p>
-                    <p class="text-[11px] sm:text-xs text-cream/75 mt-1 font-medium" data-i18n="mapStatContinents">Kawasan Dunia</p>
-                </div>
-                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-3.5 sm:p-5 text-center">
-                    <p class="text-2xl sm:text-3xl font-heading font-bold text-caramel">7</p>
-                    <p class="text-[11px] sm:text-xs text-cream/75 mt-1 font-medium" data-i18n="mapStatCerts">Sertifikasi Global</p>
-                </div>
-            </div>
-
-            <!-- Interactive Map Stage -->
-            <div class="relative rounded-3xl bg-[#11200d] border border-white/10 shadow-2xl overflow-hidden p-3 sm:p-6 reveal-on-scroll">
-                <!-- Origin Badge (Top Left) -->
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
-                    <div class="inline-flex items-center gap-2 bg-caramel/20 border border-caramel/40 text-cream text-xs font-semibold px-3.5 py-1.5 rounded-full">
-                        <span class="w-2.5 h-2.5 rounded-full bg-caramel animate-pulse"></span>
-                        <span data-i18n="mapOriginBadge">Asal Produksi: Karanglewas, Banyumas — Indonesia</span>
-                    </div>
-                    <p class="text-xs text-cream/60 hidden sm:block" data-i18n="mapHint">
-                        Klik atau arahkan kursor ke negara tujuan untuk menyorot rute ekspor
+            <!-- Asymmetric Editorial Masthead -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-8 border-b border-cream/15 reveal-on-scroll">
+                <div class="max-w-2xl">
+                    <p class="font-mono text-[11px] uppercase tracking-[0.28em] text-[#d9b25a] mb-3" data-i18n="mapEyebrow">
+                        Karanglewas · 07°25′S 109°12′E
+                    </p>
+                    <h2 class="text-3xl sm:text-4xl lg:text-[2.75rem] font-heading font-bold text-[#fdfbf7] leading-[1.15] tracking-tight" data-i18n="mapTitle">
+                        Jangkauan Ekspor Global
+                    </h2>
+                    <p class="text-cream/70 text-sm sm:text-base leading-relaxed mt-3 max-w-xl" data-i18n="mapDesc">
+                        Gula kelapa organik CoSweet dikirim secara rutin dari Banyumas ke tujuh destinasi utama di lintas benua.
                     </p>
                 </div>
 
-                <!-- SVG World Map Container -->
-                <div class="relative w-full aspect-[16/9] sm:aspect-[2/1] min-h-[260px]" id="export-map-stage">
-                    <div id="export-map-loading" class="absolute inset-0 flex items-center justify-center text-cream/60 text-sm">
-                        <i class="fa-solid fa-spinner fa-spin mr-2 text-caramel"></i>
-                        <span data-i18n="mapLoading">Memuat peta ekspor global...</span>
+                <!-- Hairline-Divided Key Figures (No Boxes) -->
+                <dl class="flex items-stretch divide-x divide-cream/15 shrink-0">
+                    <div class="pr-6 sm:pr-8">
+                        <dd class="text-2xl sm:text-3xl font-heading font-normal text-[#f2d282] tabular-nums leading-none">07</dd>
+                        <dt class="text-[11px] uppercase tracking-[0.18em] text-cream/55 mt-2" data-i18n="mapStatCountries">Destinasi</dt>
                     </div>
-                    <svg id="export-world-svg" class="w-full h-full block" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="CoSweet Global Export Map"></svg>
-
-                    <!-- Floating Interactive Info Tooltip -->
-                    <div id="export-map-tooltip" class="export-map-tooltip hidden pointer-events-none absolute z-20 bg-[#192c13]/95 backdrop-blur-md border border-caramel/50 text-cream rounded-2xl px-4 py-3 shadow-2xl max-w-[240px]">
-                        <div class="flex items-center gap-2 mb-1">
-                            <span id="tooltip-flag" class="text-lg leading-none"></span>
-                            <h4 id="tooltip-title" class="font-heading font-bold text-sm text-white"></h4>
-                        </div>
-                        <p id="tooltip-region" class="text-[11px] font-semibold text-caramel uppercase tracking-wider mb-1"></p>
-                        <p id="tooltip-desc" class="text-xs text-cream/85 leading-relaxed"></p>
+                    <div class="px-6 sm:px-8">
+                        <dd class="text-2xl sm:text-3xl font-heading font-normal text-[#f2d282] tabular-nums leading-none">04</dd>
+                        <dt class="text-[11px] uppercase tracking-[0.18em] text-cream/55 mt-2" data-i18n="mapStatContinents">Kawasan</dt>
                     </div>
-                </div>
+                    <div class="pl-6 sm:pl-8">
+                        <dd class="text-2xl sm:text-3xl font-heading font-normal text-[#f2d282] tabular-nums leading-none">07</dd>
+                        <dt class="text-[11px] uppercase tracking-[0.18em] text-cream/55 mt-2" data-i18n="mapStatCerts">Sertifikasi</dt>
+                    </div>
+                </dl>
+            </div>
 
-                <!-- Interactive Destination Filter Chips -->
-                <div id="export-map-chips" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mt-4 pt-4 border-t border-white/10">
-                    <!-- Rendered dynamically by script.js -->
+            <!-- Borderless Full-Canvas World Atlas -->
+            <div class="relative pt-6 pb-4 reveal-on-scroll" id="export-map-stage">
+                <div id="export-map-loading" class="absolute inset-0 flex items-center justify-center text-cream/55 text-xs tracking-widest uppercase">
+                    <i class="fa-solid fa-spinner fa-spin mr-2 text-[#d9b25a]"></i>
+                    <span data-i18n="mapLoading">Memuat peta atlas ekspor...</span>
                 </div>
+                <svg id="export-world-svg" class="w-full h-auto block export-atlas-svg" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="CoSweet Global Export Atlas"></svg>
+            </div>
+
+            <!-- Live Route Readout Bar (Integrated, Hairline-Ruled) -->
+            <div id="export-route-readout" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4 border-t border-b border-cream/15 min-h-[60px]">
+                <div class="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 min-w-0">
+                    <span id="readout-meta" class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#d9b25a] shrink-0">
+                        00 · INDONESIA → GLOBAL
+                    </span>
+                    <p id="readout-desc" class="text-xs sm:text-sm text-cream/75 leading-relaxed">
+                        Menampilkan seluruh rute ekspor aktif dari fasilitas produksi Karanglewas, Banyumas, Indonesia.
+                    </p>
+                </div>
+                <button type="button" id="readout-reset-btn" onclick="selectExportDestination(null)" class="hidden text-[11px] font-mono uppercase tracking-[0.2em] text-[#f2d282] hover:text-white underline underline-offset-4 shrink-0 cursor-pointer self-start sm:self-center">
+                    <span data-i18n="mapReset">Tampilkan Semua</span>
+                </button>
+            </div>
+
+            <!-- Numbered Editorial Destination Index (No Pill Soup) -->
+            <div id="export-map-chips" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-x-6 gap-y-4 pt-6">
+                <!-- Rendered dynamically by script.js -->
             </div>
         </div>
     </section>
