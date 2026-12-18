@@ -585,47 +585,59 @@ const INSTAGRAM_CONFIG = {
     profileUrl: 'https://www.instagram.com/cosweetcosweet/',
     beholdFeedUrl: '', // Contoh: 'https://feeds.behold.so/XXXXXXXXXXXX'
     fallbackPosts: [
-        { image: 'assets/berita/ekspor/kontainer-ekspor-one.jpg', captionKey: 'igCaption1' },
-        { image: 'assets/berita/ekspor/gudang-ekspor-cosweet.jpg', captionKey: 'igCaption2' },
-        { image: 'assets/organic-coconut-syrup.jpg', captionKey: 'igCaption3' },
-        { image: 'assets/berita/ekspor/palet-azucar-de-coco.jpg', captionKey: 'igCaption4' },
-        { image: 'assets/gula-semut-kristal.png', captionKey: 'igCaption5' },
-        { image: 'assets/berita/ekspor/pelepasan-ekspor-tim.jpg', captionKey: 'igCaption6' }
+        { image: 'assets/berita/ekspor/kontainer-ekspor-one.jpg', captionKey: 'igCaption1', num: '01' },
+        { image: 'assets/berita/berita-penyadapan-nira.jpg', captionKey: 'igCaption2', num: '02' },
+        { image: 'assets/berita/berita-manfaat-gula-kelapa.jpg', captionKey: 'igCaption3', num: '03' },
+        { image: 'assets/berita/berita-resep-kue.jpg', captionKey: 'igCaption4', num: '04' },
+        { image: 'assets/berita/ekspor/gudang-ekspor-cosweet.jpg', captionKey: 'igCaption5', num: '05' }
     ]
 };
 
 let cachedLiveIgPosts = null;
 
+function buildIgTile(post, idx, extraClass, dict, viewLabel) {
+    const caption = post.caption || (post.captionKey ? (dict[post.captionKey] || '') : '');
+    const link = post.permalink || INSTAGRAM_CONFIG.profileUrl;
+    const imgSrc = post.mediaUrl || post.thumbnailUrl || post.image;
+    const safeAlt = caption.replace(/"/g, '&quot;').slice(0, 120) || 'CoSweet Instagram Post';
+    const num = post.num || String(idx + 1).padStart(2, '0');
+
+    return `
+        <a href="${link}" target="_blank" rel="noopener noreferrer"
+           class="ig-mosaic-tile rounded-lg ${extraClass}">
+            <img src="${imgSrc}" alt="${safeAlt}" loading="lazy">
+            <div class="ig-mosaic-overlay">
+                <span class="font-mono text-[10px] tracking-[0.22em] text-[#f2d282] mb-1.5">${num}</span>
+                <p class="text-xs sm:text-[13px] leading-relaxed line-clamp-3 mb-2">${caption}</p>
+                <span class="text-[11px] font-semibold tracking-wide text-cream/90">
+                    ${viewLabel} &nearr;
+                </span>
+            </div>
+        </a>
+    `;
+}
+
 function renderInstagramCards(posts) {
     const container = document.getElementById('instagram-feed-grid');
-    if (!container) return;
+    if (!container || !posts.length) return;
 
     const dict = getDict(currentLang);
-    const viewLabel = dict.igViewOnIg || 'Lihat di Instagram';
+    const viewLabel = dict.igViewOnIg || 'Buka di Instagram';
+    const items = posts.slice(0, 5);
 
-    container.innerHTML = posts.slice(0, 6).map(post => {
-        const caption = post.caption || (post.captionKey ? (dict[post.captionKey] || '') : '');
-        const link = post.permalink || INSTAGRAM_CONFIG.profileUrl;
-        const imgSrc = post.mediaUrl || post.thumbnailUrl || post.image;
-        const safeAlt = caption.replace(/"/g, '&quot;').slice(0, 120) || 'CoSweet Instagram Post';
+    const lead = items[0];
+    const rest = items.slice(1);
 
-        return `
-            <a href="${link}" target="_blank" rel="noopener noreferrer"
-               class="group relative aspect-square rounded-2xl overflow-hidden bg-cream border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 block">
-                <img src="${imgSrc}" alt="${safeAlt}" loading="lazy"
-                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                <div class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/45 backdrop-blur-sm text-white flex items-center justify-center text-xs">
-                    <i class="fa-brands fa-instagram"></i>
-                </div>
-                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-3.5 flex flex-col justify-end text-white">
-                    <p class="text-xs leading-relaxed line-clamp-3 mb-2">${caption}</p>
-                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-caramel">
-                        ${viewLabel} <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                    </span>
-                </div>
-            </a>
-        `;
-    }).join('');
+    container.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
+            <div class="lg:col-span-4">
+                ${buildIgTile(lead, 0, 'aspect-[4/5] lg:aspect-auto lg:h-full lg:min-h-[420px]', dict, viewLabel)}
+            </div>
+            <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                ${rest.map((p, i) => buildIgTile(p, i + 1, 'aspect-[16/10]', dict, viewLabel)).join('')}
+            </div>
+        </div>
+    `;
 }
 
 async function renderInstagramFeed() {
