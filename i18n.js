@@ -92,6 +92,18 @@ window.COSWEET_I18N = {
         cert6Desc: "BPJPH Kemenag &amp; MUI",
         cert7Desc: "Manajemen Keamanan Pangan",
 
+        // Export Map Section
+        mapEyebrow: "Jangkauan Ekspor Global",
+        mapTitle: "Dari Banyumas, Indonesia Menuju Pasar Dunia",
+        mapDesc: "Gula kelapa organik CoSweet telah dipercaya dan diekspor secara berkelanjutan ke berbagai negara di Amerika, Eropa, Karibia, hingga Oseania.",
+        mapOriginBadge: "Asal Produksi: Karanglewas, Banyumas — Indonesia",
+        mapStatCountries: "Destinasi Ekspor",
+        mapStatContinents: "Kawasan Dunia",
+        mapStatCerts: "Sertifikasi Global",
+        mapHint: "Klik atau arahkan kursor ke negara tujuan untuk menyorot rute ekspor",
+        mapAllRoutes: "Semua Rute",
+        mapLoading: "Memuat peta ekspor global...",
+
         // News Section & Modal
         newsTitle: "Berita &amp; Edukasi",
         newsDesc: "Temukan informasi seputar gaya hidup sehat, resep, dan cerita dari kebun kami.",
@@ -230,6 +242,18 @@ window.COSWEET_I18N = {
         cert5Desc: "Critical Food Safety System",
         cert6Desc: "Indonesian Halal Certification",
         cert7Desc: "Food Safety Management System",
+
+        // Export Map Section
+        mapEyebrow: "Global Export Footprint",
+        mapTitle: "From Banyumas, Indonesia to Global Markets",
+        mapDesc: "CoSweet organic coconut sugar is trusted and exported worldwide across North America, the Caribbean, Europe, and Oceania.",
+        mapOriginBadge: "Origin: Karanglewas, Banyumas — Indonesia",
+        mapStatCountries: "Export Destinations",
+        mapStatContinents: "Global Regions",
+        mapStatCerts: "Global Certifications",
+        mapHint: "Click or hover over any destination to highlight its export route",
+        mapAllRoutes: "All Routes",
+        mapLoading: "Loading global export map...",
 
         // News Section & Modal
         newsTitle: "News &amp; Insights",

@@ -190,6 +190,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Inisialisasi bahasa (URL ?lang=en/id -> localStorage -> default 'id') & berita
     initLanguage();
+
+    // Inisialisasi Peta Ekspor Global Beranimasi
+    initExportWorldMap();
 });
 
 // ==========================================
@@ -281,9 +284,11 @@ function setLanguage(lang) {
         btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
     });
 
-    // Render ulang kartu berita & feed Instagram sesuai bahasa aktif
+    // Render ulang kartu berita, feed Instagram, & label peta ekspor sesuai bahasa aktif
     renderNewsGrid();
     renderInstagramFeed();
+    renderExportMapChips();
+    updateExportMapLabels();
 
     // Jika modal berita sedang terbuka, perbarui isinya ke bahasa baru
     const modal = document.getElementById('news-modal');
@@ -650,6 +655,433 @@ async function renderInstagramFeed() {
     }
 
     renderInstagramCards(INSTAGRAM_CONFIG.fallbackPosts);
+}
+
+// ==========================================
+// 13. ANIMATED GLOBAL EXPORT WORLD MAP
+// ==========================================
+const EXPORT_ORIGIN = {
+    coords: [109.20, -7.42], // Karanglewas, Banyumas, Indonesia
+    iso: '360',
+    label: { id: 'Indonesia (CoSweet)', en: 'Indonesia (CoSweet)' }
+};
+
+const EXPORT_DESTINATIONS = [
+    {
+        id: 'usa',
+        iso: '840',
+        flag: '🇺🇸',
+        coords: [-104.0, 39.5],
+        labelOffset: { dx: -10, dy: -10, anchor: 'end' },
+        arcLift: 0.28,
+        dur: '4.6s',
+        delay: '0s',
+        name: { id: 'Amerika Serikat', en: 'United States' },
+        region: { id: 'Amerika Utara', en: 'North America' },
+        desc: {
+            id: 'Ekspor rutin gula kelapa organik bersertifikat USDA Organic untuk pasar ritel & industri makanan sehat.',
+            en: 'Regular shipments of USDA Organic certified coconut sugar for health-food retail and manufacturers.'
+        }
+    },
+    {
+        id: 'newjersey',
+        iso: '840',
+        flag: '🇺🇸',
+        coords: [-74.41, 40.06],
+        labelOffset: { dx: 10, dy: -6, anchor: 'start' },
+        arcLift: 0.34,
+        dur: '4.2s',
+        delay: '0.6s',
+        name: { id: 'New Jersey', en: 'New Jersey (USA)' },
+        region: { id: 'Pantai Timur AS', en: 'US East Coast Hub' },
+        desc: {
+            id: 'Hub pelabuhan dan distribusi utama pantai timur Amerika Serikat untuk pasokan bulk & kontainer CoSweet.',
+            en: 'Key US East Coast port and distribution hub handling bulk & container shipments of CoSweet.'
+        }
+    },
+    {
+        id: 'mexico',
+        iso: '484',
+        flag: '🇲🇽',
+        coords: [-102.55, 23.63],
+        labelOffset: { dx: -10, dy: 14, anchor: 'end' },
+        arcLift: 0.20,
+        dur: '4.8s',
+        delay: '1.2s',
+        name: { id: 'Meksiko', en: 'Mexico' },
+        region: { id: 'Amerika Utara / Latin', en: 'North / Latin America' },
+        desc: {
+            id: 'Pengiriman ekspor dalam kemasan palet khusus berlabel Azúcar de Coco untuk distributor pangan organik.',
+            en: 'Palletized export shipments labeled Azúcar de Coco tailored for organic food distributors.'
+        }
+    },
+    {
+        id: 'dominica',
+        iso: '214',
+        flag: '🇩🇲',
+        coords: [-61.37, 15.41],
+        labelOffset: { dx: 10, dy: 12, anchor: 'start' },
+        arcLift: 0.22,
+        dur: '4.4s',
+        delay: '1.8s',
+        name: { id: 'Dominika', en: 'Dominica' },
+        region: { id: 'Karibia', en: 'Caribbean' },
+        desc: {
+            id: 'Memasok gula kelapa alami premium bebas sulfit untuk pasar kuliner dan ritel di kawasan Karibia.',
+            en: 'Supplying pure sulfite-free natural coconut sugar for culinary and retail markets across the Caribbean.'
+        }
+    },
+    {
+        id: 'france',
+        iso: '250',
+        flag: '🇫🇷',
+        coords: [2.21, 46.23],
+        labelOffset: { dx: 0, dy: -12, anchor: 'middle' },
+        arcLift: 0.30,
+        dur: '3.6s',
+        delay: '0.4s',
+        name: { id: 'Prancis', en: 'France' },
+        region: { id: 'Eropa', en: 'Europe' },
+        desc: {
+            id: 'Memenuhi standar ketat pasar Eropa dengan sertifikasi EU Organic, BIOSUISSE, Fair Trade, dan ISO 22000.',
+            en: 'Meeting strict European standards with EU Organic, BIOSUISSE, Fair Trade, and ISO 22000 certifications.'
+        }
+    },
+    {
+        id: 'australia',
+        iso: '036',
+        flag: '🇦🇺',
+        coords: [134.50, -25.27],
+        labelOffset: { dx: 0, dy: 18, anchor: 'middle' },
+        arcLift: -0.25,
+        dur: '2.6s',
+        delay: '0.9s',
+        name: { id: 'Australia', en: 'Australia' },
+        region: { id: 'Oseania', en: 'Oceania' },
+        desc: {
+            id: 'Pilihan favorit kafe, bakery sehat, dan konsumen organik di Australia karena indeks glikemik rendah.',
+            en: 'A favorite among specialty cafés, healthy bakeries, and organic brands across Australia.'
+        }
+    },
+    {
+        id: 'newzealand',
+        iso: '554',
+        flag: '🇳🇿',
+        coords: [174.88, -40.90],
+        labelOffset: { dx: -8, dy: 16, anchor: 'end' },
+        arcLift: -0.28,
+        dur: '3.0s',
+        delay: '1.5s',
+        name: { id: 'New Zealand', en: 'New Zealand' },
+        region: { id: 'Oseania', en: 'Oceania' },
+        desc: {
+            id: 'Ekspor gula kelapa kristal & sirup kelapa organik untuk pasar pangan sehat di Selandia Baru.',
+            en: 'Exporting organic crystalline coconut sugar and syrup for New Zealand health-food markets.'
+        }
+    }
+];
+
+let selectedExportId = null;
+let exportMapProjected = {};
+
+function renderExportMapChips() {
+    const container = document.getElementById('export-map-chips');
+    if (!container) return;
+
+    const dict = getDict(currentLang);
+    const allLabel = dict.mapAllRoutes || 'Semua Rute';
+
+    const allChip = `
+        <button type="button" onclick="selectExportDestination(null)"
+            class="map-chip ${selectedExportId === null ? 'active' : ''} px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+            <i class="fa-solid fa-globe text-[11px]"></i> ${allLabel}
+        </button>`;
+
+    const destChips = EXPORT_DESTINATIONS.map(dest => `
+        <button type="button"
+            onclick="selectExportDestination('${dest.id}')"
+            onmouseenter="highlightExportRoute('${dest.id}')"
+            onmouseleave="highlightExportRoute(selectedExportId)"
+            class="map-chip ${selectedExportId === dest.id ? 'active' : ''} px-3.5 py-1.5 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+            <span>${dest.flag}</span>
+            <span>${dest.name[currentLang] || dest.name.id}</span>
+        </button>
+    `).join('');
+
+    container.innerHTML = allChip + destChips;
+}
+
+function updateExportMapLabels() {
+    EXPORT_DESTINATIONS.forEach(dest => {
+        const labelEl = document.getElementById(`map-label-${dest.id}`);
+        if (labelEl) {
+            labelEl.textContent = dest.name[currentLang] || dest.name.id;
+        }
+    });
+    if (selectedExportId) {
+        showExportTooltip(selectedExportId);
+    }
+}
+
+function selectExportDestination(destId) {
+    selectedExportId = (selectedExportId === destId) ? null : destId;
+    renderExportMapChips();
+    highlightExportRoute(selectedExportId);
+}
+
+function showExportTooltip(destId) {
+    const tooltip = document.getElementById('export-map-tooltip');
+    const stage = document.getElementById('export-map-stage');
+    if (!tooltip || !stage) return;
+
+    if (!destId) {
+        tooltip.classList.add('hidden');
+        return;
+    }
+
+    const dest = EXPORT_DESTINATIONS.find(d => d.id === destId);
+    const pt = exportMapProjected[destId];
+    if (!dest || !pt) return;
+
+    document.getElementById('tooltip-flag').textContent = dest.flag;
+    document.getElementById('tooltip-title').textContent = dest.name[currentLang] || dest.name.id;
+    document.getElementById('tooltip-region').textContent = dest.region[currentLang] || dest.region.id;
+    document.getElementById('tooltip-desc').textContent = dest.desc[currentLang] || dest.desc.id;
+
+    // Posisi relatif dalam persen berdasarkan viewBox 1000x500
+    const leftPct = (pt[0] / 1000) * 100;
+    const topPct = (pt[1] / 500) * 100;
+
+    tooltip.style.left = leftPct > 65 ? `${Math.max(4, leftPct - 26)}%` : `${Math.min(72, leftPct + 2.5)}%`;
+    tooltip.style.top = topPct > 62 ? `${Math.max(5, topPct - 28)}%` : `${Math.min(68, topPct + 3)}%`;
+    tooltip.classList.remove('hidden');
+}
+
+function highlightExportRoute(destId) {
+    const routes = document.querySelectorAll('.export-route-group');
+    const pins = document.querySelectorAll('.map-dest-pin');
+    const countries = document.querySelectorAll('.map-country.is-export-target');
+
+    const activeDest = destId ? EXPORT_DESTINATIONS.find(d => d.id === destId) : null;
+
+    routes.forEach(r => {
+        const id = r.getAttribute('data-dest');
+        r.classList.toggle('is-active', Boolean(destId && id === destId));
+        r.classList.toggle('is-dimmed', Boolean(destId && id !== destId));
+    });
+
+    pins.forEach(p => {
+        const id = p.getAttribute('data-dest');
+        p.classList.toggle('is-dimmed', Boolean(destId && id !== destId));
+    });
+
+    countries.forEach(c => {
+        const iso = c.getAttribute('data-iso');
+        c.classList.toggle('is-highlighted', Boolean(activeDest && iso === activeDest.iso));
+    });
+
+    showExportTooltip(destId);
+}
+
+window.selectExportDestination = selectExportDestination;
+window.highlightExportRoute = highlightExportRoute;
+
+async function initExportWorldMap() {
+    const svgEl = document.getElementById('export-world-svg');
+    const loadingEl = document.getElementById('export-map-loading');
+    if (!svgEl) return;
+
+    renderExportMapChips();
+
+    // Tunggu d3 & topojson selesai dimuat (karena defer)
+    let tries = 0;
+    while ((typeof d3 === 'undefined' || typeof topojson === 'undefined') && tries < 40) {
+        await new Promise(r => setTimeout(r, 100));
+        tries++;
+    }
+    if (typeof d3 === 'undefined' || typeof topojson === 'undefined') return;
+
+    try {
+        const worldData = await d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json');
+        const countries = topojson.feature(worldData, worldData.objects.countries).features
+            .filter(f => String(f.id) !== '010'); // Hilangkan Antartika agar fokus & proporsional
+
+        const width = 1000;
+        const height = 500;
+
+        const projection = d3.geoNaturalEarth1()
+            .scale(182)
+            .translate([width / 2, height / 2 + 22]);
+
+        const pathGen = d3.geoPath(projection);
+        const svg = d3.select(svgEl);
+        svg.selectAll('*').remove();
+
+        // Defs: Glow filter untuk partikel & titik asal
+        const defs = svg.append('defs');
+        const glow = defs.append('filter')
+            .attr('id', 'export-glow')
+            .attr('x', '-50%').attr('y', '-50%')
+            .attr('width', '200%').attr('height', '200%');
+        glow.append('feGaussianBlur').attr('stdDeviation', '2.5').attr('result', 'blur');
+        const merge = glow.append('feMerge');
+        merge.append('feMergeNode').attr('in', 'blur');
+        merge.append('feMergeNode').attr('in', 'SourceGraphic');
+
+        // Graticule halus (garis lintang & bujur)
+        svg.append('path')
+            .datum(d3.geoGraticule10())
+            .attr('d', pathGen)
+            .attr('fill', 'none')
+            .attr('stroke', 'rgba(255,255,255,0.04)')
+            .attr('stroke-width', 0.6);
+
+        // Layer negara-negara dunia
+        const targetIsos = new Set(EXPORT_DESTINATIONS.map(d => d.iso));
+        svg.append('g')
+            .selectAll('path')
+            .data(countries)
+            .join('path')
+            .attr('d', pathGen)
+            .attr('data-iso', d => String(d.id).padStart(3, '0'))
+            .attr('class', d => {
+                const iso = String(d.id).padStart(3, '0');
+                if (iso === EXPORT_ORIGIN.iso) return 'map-country is-origin';
+                if (targetIsos.has(iso)) return 'map-country is-export-target';
+                return 'map-country';
+            });
+
+        const originPt = projection(EXPORT_ORIGIN.coords);
+        const routesLayer = svg.append('g').attr('class', 'export-routes-layer');
+        const pinsLayer = svg.append('g').attr('class', 'export-pins-layer');
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Gambar garis lengkung beranimasi dari Indonesia ke tiap negara tujuan
+        EXPORT_DESTINATIONS.forEach(dest => {
+            const destPt = projection(dest.coords);
+            if (!originPt || !destPt) return;
+            exportMapProjected[dest.id] = destPt;
+
+            const dx = destPt[0] - originPt[0];
+            const dy = destPt[1] - originPt[1];
+            const dist = Math.hypot(dx, dy);
+            const midX = (originPt[0] + destPt[0]) / 2;
+            const midY = (originPt[1] + destPt[1]) / 2 - dist * (dest.arcLift || 0.25);
+
+            const arcD = `M ${originPt[0].toFixed(1)},${originPt[1].toFixed(1)} Q ${midX.toFixed(1)},${midY.toFixed(1)} ${destPt[0].toFixed(1)},${destPt[1].toFixed(1)}`;
+            const routePathId = `route-path-${dest.id}`;
+
+            const routeGroup = routesLayer.append('g')
+                .attr('class', 'export-route-group')
+                .attr('data-dest', dest.id);
+
+            // Garis dasar lembut
+            routeGroup.append('path')
+                .attr('id', routePathId)
+                .attr('d', arcD)
+                .attr('class', 'export-route-base');
+
+            // Garis putus-putus mengalir dari Indonesia ke negara tujuan
+            routeGroup.append('path')
+                .attr('d', arcD)
+                .attr('class', 'export-route-flow');
+
+            // Partikel cahaya emas bergerak sepanjang kurva dari Indonesia -> Negara Tujuan
+            if (!reducedMotion) {
+                const traveler = routeGroup.append('circle')
+                    .attr('r', 3.4)
+                    .attr('fill', '#fff4cc')
+                    .attr('filter', 'url(#export-glow)');
+
+                const motion = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+                motion.setAttribute('dur', dest.dur);
+                motion.setAttribute('begin', dest.delay);
+                motion.setAttribute('repeatCount', 'indefinite');
+                motion.setAttribute('path', arcD);
+                traveler.node().appendChild(motion);
+            }
+
+            // Pin Negara Tujuan
+            const pinG = pinsLayer.append('g')
+                .attr('class', 'map-dest-pin')
+                .attr('data-dest', dest.id)
+                .attr('transform', `translate(${destPt[0].toFixed(1)}, ${destPt[1].toFixed(1)})`)
+                .on('mouseenter', () => highlightExportRoute(dest.id))
+                .on('mouseleave', () => highlightExportRoute(selectedExportId))
+                .on('click', (e) => {
+                    e.stopPropagation();
+                    selectExportDestination(dest.id);
+                });
+
+            pinG.append('circle')
+                .attr('r', 5)
+                .attr('fill', 'none')
+                .attr('stroke', '#f6c453')
+                .attr('stroke-width', 1.5)
+                .attr('class', 'map-ping-ring');
+
+            pinG.append('circle')
+                .attr('r', 4.5)
+                .attr('fill', '#c68e17')
+                .attr('stroke', '#fdfbf7')
+                .attr('stroke-width', 1.6);
+
+            // Area klik lebih lebar agar nyaman di HP
+            pinG.append('circle')
+                .attr('r', 14)
+                .attr('fill', 'transparent');
+
+            pinG.append('text')
+                .attr('id', `map-label-${dest.id}`)
+                .attr('x', dest.labelOffset.dx)
+                .attr('y', dest.labelOffset.dy)
+                .attr('text-anchor', dest.labelOffset.anchor)
+                .attr('class', 'map-label')
+                .text(dest.name[currentLang] || dest.name.id);
+        });
+
+        // Pin Asal: Indonesia (Karanglewas, Banyumas)
+        if (originPt) {
+            const originG = pinsLayer.append('g')
+                .attr('transform', `translate(${originPt[0].toFixed(1)}, ${originPt[1].toFixed(1)})`);
+
+            originG.append('circle')
+                .attr('r', 7)
+                .attr('fill', 'none')
+                .attr('stroke', '#ffe08a')
+                .attr('stroke-width', 2)
+                .attr('class', 'map-origin-ring');
+
+            originG.append('circle')
+                .attr('r', 6.5)
+                .attr('fill', '#e0a01c')
+                .attr('stroke', '#ffffff')
+                .attr('stroke-width', 2.2)
+                .attr('filter', 'url(#export-glow)');
+
+            originG.append('text')
+                .attr('x', 0)
+                .attr('y', -14)
+                .attr('text-anchor', 'middle')
+                .attr('class', 'map-label')
+                .style('fill', '#ffe08a')
+                .style('font-size', '11.5px')
+                .text('🇮🇩 Indonesia');
+        }
+
+        // Klik di area kosong peta untuk reset filter
+        svg.on('click', () => {
+            if (selectedExportId !== null) {
+                selectExportDestination(null);
+            }
+        });
+
+        if (loadingEl) loadingEl.classList.add('hidden');
+    } catch (err) {
+        if (loadingEl) {
+            loadingEl.innerHTML = '<span class="text-cream/70 text-xs">Peta ekspor tidak dapat dimuat saat offline.</span>';
+        }
+    }
 }
 
 
