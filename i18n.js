@@ -102,6 +102,20 @@ window.COSWEET_I18N = {
         newsRelatedTitle: "Artikel Edukasi Lainnya",
         newsEmpty: "Konten belum tersedia.",
 
+        // Instagram Feed Section
+        igEyebrow: "Instagram Resmi",
+        igTitle: "Ikuti Keseharian Kami di Instagram",
+        igDesc: "Lihat dokumentasi pengiriman ekspor terbaru, aktivitas penderes lokal, hingga inspirasi resep sehat langsung dari akun resmi @cosweetcosweet.",
+        igBio: "Gula Kelapa Alami Premium • Ekspor Global • Karanglewas, Banyumas 🌴",
+        igFollowBtn: "Ikuti @cosweetcosweet",
+        igViewOnIg: "Lihat di Instagram",
+        igCaption1: "Pengiriman kontainer ekspor gula kelapa organik CoSweet menuju pasar internasional! 🚢🌴 #CoSweet #OrganicCoconutSugar",
+        igCaption2: "Ratusan karton berlabel Product of Indonesia siap diberangkatkan ke Amerika, Prancis, Australia & New Zealand.",
+        igCaption3: "Cosweet Organic Coconut Syrup 320g — pemanis alami 100% nira kelapa murni, vegan-friendly & gluten-free.",
+        igCaption4: "Kemasan palet ekspor Azúcar de Coco siap menuju Meksiko & Dominika. Kualitas ekspor tanpa kompromi!",
+        igCaption5: "Gula semut kristal halus CoSweet — rendah indeks glikemik (Low GI), pas untuk kopi, teh, dan baking sehat.",
+        igCaption6: "Pelepasan kontainer ekspor bersama tim produksi CoSweet. Terima kasih kepada para penderes lokal Banyumas! 💚",
+
         // Contact Section
         contactTitle: "Hubungi Kami",
         contactDesc: "Tertarik untuk menjadi agen, reseller, atau membutuhkan pasokan grosir untuk industri F&amp;B Anda? Silakan hubungi kami untuk penawaran terbaik.",
@@ -226,6 +240,20 @@ window.COSWEET_I18N = {
         newsCopied: "Copied!",
         newsRelatedTitle: "More Educational Articles",
         newsEmpty: "Content not available yet.",
+
+        // Instagram Feed Section
+        igEyebrow: "Official Instagram",
+        igTitle: "Follow Our Journey on Instagram",
+        igDesc: "Explore our latest global export shipments, local farmer stories, and wholesome coconut sugar recipes straight from @cosweetcosweet.",
+        igBio: "Premium Organic Coconut Sugar • Global Export • Banyumas, Indonesia 🌴",
+        igFollowBtn: "Follow @cosweetcosweet",
+        igViewOnIg: "View on Instagram",
+        igCaption1: "Export container shipment of CoSweet Organic Coconut Sugar heading to global markets! 🚢🌴 #CoSweet #OrganicCoconutSugar",
+        igCaption2: "Hundreds of cartons labeled Product of Indonesia ready for the USA, France, Australia & New Zealand.",
+        igCaption3: "Cosweet Organic Coconut Syrup 320g — 100% pure coconut blossom nectar, vegan-friendly & gluten-free.",
+        igCaption4: "Export-ready Azúcar de Coco pallets bound for Mexico & Dominica. Export-grade quality without compromise!",
+        igCaption5: "Fine crystalline CoSweet Coconut Sugar — Low Glycemic Index (Low GI), ideal for coffee, tea & healthy baking.",
+        igCaption6: "Export container send-off with our dedicated CoSweet team. Proudly crafted with local Banyumas farmers! 💚",
 
         // Contact Section
         contactTitle: "Contact Us",

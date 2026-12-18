@@ -237,3 +237,22 @@
         opacity: 0.07;
     }
 }
+
+/* ========================================================
+   INSTAGRAM FEED SECTION STYLING
+   ======================================================== */
+.ig-gradient-ring {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.btn-ig-gradient {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: #ffffff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-ig-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -4px rgba(220, 39, 67, 0.45);
+    filter: brightness(1.05);
+}

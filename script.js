@@ -281,8 +281,9 @@ function setLanguage(lang) {
         btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
     });
 
-    // Render ulang kartu berita sesuai bahasa aktif
+    // Render ulang kartu berita & feed Instagram sesuai bahasa aktif
     renderNewsGrid();
+    renderInstagramFeed();
 
     // Jika modal berita sedang terbuka, perbarui isinya ke bahasa baru
     const modal = document.getElementById('news-modal');
@@ -567,6 +568,88 @@ function showCopiedFeedback(btn) {
     setTimeout(() => {
         btn.innerHTML = originalHTML;
     }, 2000);
+}
+
+// ==========================================
+// 12. INSTAGRAM FEED (@cosweetcosweet)
+// ==========================================
+// TIPS AUTO-SYNC LIVE:
+// Untuk sinkronisasi otomatis postingan terbaru dari Instagram @cosweetcosweet,
+// buat feed gratis di https://behold.so lalu tempel URL JSON-nya di beholdFeedUrl di bawah ini.
+const INSTAGRAM_CONFIG = {
+    profileUrl: 'https://www.instagram.com/cosweetcosweet/',
+    beholdFeedUrl: '', // Contoh: 'https://feeds.behold.so/XXXXXXXXXXXX'
+    fallbackPosts: [
+        { image: 'assets/berita/ekspor/kontainer-ekspor-one.jpg', captionKey: 'igCaption1' },
+        { image: 'assets/berita/ekspor/gudang-ekspor-cosweet.jpg', captionKey: 'igCaption2' },
+        { image: 'assets/organic-coconut-syrup.jpg', captionKey: 'igCaption3' },
+        { image: 'assets/berita/ekspor/palet-azucar-de-coco.jpg', captionKey: 'igCaption4' },
+        { image: 'assets/gula-semut-kristal.png', captionKey: 'igCaption5' },
+        { image: 'assets/berita/ekspor/pelepasan-ekspor-tim.jpg', captionKey: 'igCaption6' }
+    ]
+};
+
+let cachedLiveIgPosts = null;
+
+function renderInstagramCards(posts) {
+    const container = document.getElementById('instagram-feed-grid');
+    if (!container) return;
+
+    const dict = getDict(currentLang);
+    const viewLabel = dict.igViewOnIg || 'Lihat di Instagram';
+
+    container.innerHTML = posts.slice(0, 6).map(post => {
+        const caption = post.caption || (post.captionKey ? (dict[post.captionKey] || '') : '');
+        const link = post.permalink || INSTAGRAM_CONFIG.profileUrl;
+        const imgSrc = post.mediaUrl || post.thumbnailUrl || post.image;
+        const safeAlt = caption.replace(/"/g, '&quot;').slice(0, 120) || 'CoSweet Instagram Post';
+
+        return `
+            <a href="${link}" target="_blank" rel="noopener noreferrer"
+               class="group relative aspect-square rounded-2xl overflow-hidden bg-cream border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 block">
+                <img src="${imgSrc}" alt="${safeAlt}" loading="lazy"
+                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                <div class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-black/45 backdrop-blur-sm text-white flex items-center justify-center text-xs">
+                    <i class="fa-brands fa-instagram"></i>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-3.5 flex flex-col justify-end text-white">
+                    <p class="text-xs leading-relaxed line-clamp-3 mb-2">${caption}</p>
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-caramel">
+                        ${viewLabel} <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </span>
+                </div>
+            </a>
+        `;
+    }).join('');
+}
+
+async function renderInstagramFeed() {
+    const container = document.getElementById('instagram-feed-grid');
+    if (!container) return;
+
+    // Jika URL live feed Behold.so sudah diisi, muat postingan real-time dari Instagram
+    if (INSTAGRAM_CONFIG.beholdFeedUrl) {
+        if (cachedLiveIgPosts && cachedLiveIgPosts.length) {
+            renderInstagramCards(cachedLiveIgPosts);
+            return;
+        }
+        try {
+            const res = await fetch(INSTAGRAM_CONFIG.beholdFeedUrl);
+            if (res.ok) {
+                const data = await res.json();
+                const posts = Array.isArray(data) ? data : (data.posts || []);
+                if (posts.length > 0) {
+                    cachedLiveIgPosts = posts;
+                    renderInstagramCards(posts);
+                    return;
+                }
+            }
+        } catch (err) {
+            // Fallback ke galeri kurasi jika fetch gagal
+        }
+    }
+
+    renderInstagramCards(INSTAGRAM_CONFIG.fallbackPosts);
 }
 
 
