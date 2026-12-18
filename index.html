@@ -44,26 +44,26 @@
     <!-- Navbar (Single Unified Header) -->
     <header class="fixed w-full z-50 transition-all duration-300" id="navbar">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-24">
-                <!-- Logo with subtle halo & drop shadow -->
+            <div class="flex justify-between items-center h-20 md:h-24 gap-3 lg:gap-6">
+                <!-- Logo with subtle halo & drop shadow (cropped box prevents overlap) -->
                 <div class="flex-shrink-0 flex items-center">
                     <a href="#" class="flex items-center group">
-                        <div class="navbar-logo-wrap">
-                            <img src="assets/logo.png" alt="CoSweet Logo" class="h-20 md:h-28 w-auto mix-blend-multiply scale-125 md:scale-150 origin-left">
+                        <div class="navbar-logo-wrap w-[135px] sm:w-[150px] md:w-[140px] lg:w-[175px] h-14 md:h-16 overflow-hidden flex items-center">
+                            <img src="assets/logo.png" alt="CoSweet Logo" class="w-full h-auto object-cover mix-blend-multiply">
                         </div>
                     </a>
                 </div>
                 
                 <!-- Desktop Menu -->
-                <nav class="hidden md:flex space-x-8 items-center" id="desktop-nav">
-                    <a href="#home" class="nav-link py-1">Home</a>
-                    <a href="#about" class="nav-link py-1">About Us</a>
-                    <a href="#products" class="nav-link py-1">Products</a>
-                    <a href="#certifications" class="nav-link py-1">Sertifikasi</a>
-                    <a href="#news" class="nav-link py-1">Our News</a>
-                    <a href="#contact" class="nav-link py-1">Contact</a>
-                    <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20dengan%20produk%20gula%20kelapa%20alami..." target="_blank" class="btn-wa-header px-6 py-2.5 rounded-full flex items-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-lg"></i> Hubungi WhatsApp
+                <nav class="hidden md:flex items-center md:space-x-3.5 lg:space-x-7 xl:space-x-8 shrink-0" id="desktop-nav">
+                    <a href="#home" class="nav-link py-1 whitespace-nowrap">Home</a>
+                    <a href="#about" class="nav-link py-1 whitespace-nowrap">About Us</a>
+                    <a href="#products" class="nav-link py-1 whitespace-nowrap">Products</a>
+                    <a href="#certifications" class="nav-link py-1 whitespace-nowrap">Sertifikasi</a>
+                    <a href="#news" class="nav-link py-1 whitespace-nowrap">Our News</a>
+                    <a href="#contact" class="nav-link py-1 whitespace-nowrap">Contact</a>
+                    <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20dengan%20produk%20gula%20kelapa%20alami..." target="_blank" class="btn-wa-header px-3.5 lg:px-6 py-2 lg:py-2.5 rounded-full flex items-center gap-2 whitespace-nowrap text-xs md:text-sm lg:text-base">
+                        <i class="fa-brands fa-whatsapp text-base lg:text-lg"></i> Hubungi WhatsApp
                     </a>
                 </nav>
 
@@ -92,7 +92,7 @@
     </header>
 
     <!-- Hero Section -->
-    <section id="home" class="relative min-h-screen pt-28 pb-16 lg:pt-32 lg:pb-20 flex items-center bg-forest overflow-hidden">
+    <section id="home" class="hero-section relative pt-28 pb-16 md:pt-32 md:pb-20 flex items-center bg-forest overflow-hidden">
         <!-- Background Image -->
         <div class="absolute inset-0 z-0">
             <img src="assets/background kelapa gula.jpg" alt="Kebun Kelapa" class="w-full h-full object-cover opacity-20 transform scale-105 transition-transform duration-1000 ease-out" id="hero-bg-img">
@@ -100,28 +100,28 @@
         </div>
         
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-center">
+            <div class="grid md:grid-cols-12 gap-10 md:gap-8 xl:gap-12 items-center">
                 <!-- Left Column: Typography & CTAs -->
-                <div class="lg:col-span-7 text-cream reveal-left">
-                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl font-heading font-bold leading-tight mb-6 text-white drop-shadow-md">
+                <div class="md:col-span-7 text-cream reveal-left">
+                    <h1 class="text-3xl sm:text-4xl md:text-[2.5rem] lg:text-5xl xl:text-6xl font-heading font-bold leading-tight mb-5 md:mb-6 text-white drop-shadow-md">
                         Keharmonisan Rasa Manis Alami &amp; Sehat bersama CoSweet
                     </h1>
-                    <p class="text-base sm:text-lg md:text-xl text-cream/90 mb-8 max-w-xl leading-relaxed font-normal">
+                    <p class="text-base sm:text-lg md:text-lg lg:text-xl text-cream/90 mb-7 md:mb-8 max-w-xl leading-relaxed font-normal">
                         Mempromosikan gula kelapa alami kualitas terbaik yang diproduksi secara higienis dari nira kelapa pilihan Karanglewas, Banyumas.
                     </p>
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <a href="#products" class="bg-caramel hover:bg-caramelDark text-white px-8 py-3.5 rounded-full font-semibold transition text-center shadow-lg shadow-caramel/30 text-base sm:text-lg hover:scale-105 duration-200">
+                    <div class="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4">
+                        <a href="#products" class="bg-caramel hover:bg-caramelDark text-white px-6 lg:px-8 py-3.5 rounded-full font-semibold transition text-center shadow-lg shadow-caramel/30 text-sm sm:text-base lg:text-lg hover:scale-105 duration-200 whitespace-nowrap">
                             Lihat Produk
                         </a>
-                        <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20dengan%20produk%20gula%20kelapa%20alami..." target="_blank" class="bg-transparent hover:bg-white/10 text-white px-8 py-3.5 rounded-full font-semibold transition text-center border-2 border-white/30 backdrop-blur-sm text-base sm:text-lg hover:scale-105 duration-200 flex items-center justify-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-2xl text-[#25D366]"></i> Pesan via WhatsApp
+                        <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20dengan%20produk%20gula%20kelapa%20alami..." target="_blank" class="bg-transparent hover:bg-white/10 text-white px-6 lg:px-8 py-3.5 rounded-full font-semibold transition text-center border-2 border-white/30 backdrop-blur-sm text-sm sm:text-base lg:text-lg hover:scale-105 duration-200 flex items-center justify-center gap-2 whitespace-nowrap">
+                            <i class="fa-brands fa-whatsapp text-xl lg:text-2xl text-[#25D366]"></i> Pesan via WhatsApp
                         </a>
                     </div>
                 </div>
                 
                 <!-- Right Column: Product Showcase Stage (Balanced & Centered) -->
-                <div class="lg:col-span-5 relative w-full max-w-[480px] lg:max-w-none mx-auto flex items-center justify-center reveal-right mt-6 lg:mt-0" id="hero-image-container">
-                    <div class="relative w-full max-w-[440px] xl:max-w-[480px] flex items-center justify-center animate-subtle-float">
+                <div class="md:col-span-5 relative w-full max-w-[420px] md:max-w-none mx-auto flex items-center justify-center reveal-right mt-4 md:mt-0" id="hero-image-container">
+                    <div class="relative w-full max-w-[400px] lg:max-w-[440px] xl:max-w-[480px] flex items-center justify-center animate-subtle-float">
                         <!-- Ambient Warm Glow behind products -->
                         <div class="absolute inset-0 bg-gradient-to-tr from-caramel/25 via-sage/20 to-transparent rounded-full filter blur-3xl pointer-events-none -z-10 scale-95"></div>
 
@@ -483,7 +483,7 @@
                             <i class="fa-solid fa-heart-pulse text-xs"></i> Kesehatan
                         </div>
                     </div>
-                    <div class="p-8 flex-1 flex flex-col justify-between">
+                    <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between">
                         <div>
                             <p class="text-sage text-sm font-semibold mb-3 flex items-center gap-2">
                                 <i class="fa-regular fa-calendar"></i> 10 Sep 2026
@@ -512,7 +512,7 @@
                             <i class="fa-solid fa-cake-candles text-xs"></i> Resep &amp; Baking
                         </div>
                     </div>
-                    <div class="p-8 flex-1 flex flex-col justify-between">
+                    <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between">
                         <div>
                             <p class="text-sage text-sm font-semibold mb-3 flex items-center gap-2">
                                 <i class="fa-regular fa-calendar"></i> 05 Sep 2026
@@ -541,7 +541,7 @@
                             <i class="fa-solid fa-tree text-xs"></i> Cerita Petani
                         </div>
                     </div>
-                    <div class="p-8 flex-1 flex flex-col justify-between">
+                    <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between">
                         <div>
                             <p class="text-sage text-sm font-semibold mb-3 flex items-center gap-2">
                                 <i class="fa-regular fa-calendar"></i> 28 Agu 2026
@@ -650,9 +650,9 @@
         
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="bg-white rounded-[2rem] overflow-hidden shadow-2xl">
-                <div class="grid lg:grid-cols-2">
+                <div class="grid md:grid-cols-2">
                     <!-- Contact Info -->
-                    <div class="p-10 lg:p-16 bg-cream">
+                    <div class="p-8 lg:p-16 bg-cream">
                         <h2 class="text-forest font-heading font-bold text-3xl md:text-4xl mb-4">Hubungi Kami</h2>
                         <div class="w-16 h-1.5 rounded-full bg-caramel mb-8"></div>
                         <p class="text-gray-600 mb-10 text-lg leading-relaxed">
@@ -699,7 +699,7 @@
                     </div>
                     
                     <!-- Map -->
-                    <div class="h-96 lg:h-auto w-full relative min-h-[400px]">
+                    <div class="h-96 md:h-auto w-full relative min-h-[400px]">
                         <!-- Google Maps Embed for Karanglewas, Banyumas -->
                         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126588.66723223126!2d109.11181822295627!3d-7.399587635678175!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e655ea31201fa8b%3A0xb35a3ccfb3b0bc84!2sKaranglewas%2C%20Banyumas%20Regency%2C%20Central%20Java!5e0!3m2!1sen!2sid!4v1698246830761!5m2!1sen!2sid" width="100%" height="100%" style="border:0; filter: contrast(1.1) saturate(1.2);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="absolute inset-0"></iframe>
                     </div>
@@ -713,8 +713,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
                 <div class="lg:col-span-1">
-                    <a href="#" class="inline-block mb-8">
-                        <img src="assets/logo.png" alt="CoSweet Logo" class="w-48 md:w-64 h-auto bg-white rounded-3xl shadow-lg p-3">
+                    <a href="#" class="inline-flex items-center justify-center mb-8 w-44 md:w-52 h-20 md:h-24 bg-white rounded-2xl shadow-lg px-4 overflow-hidden">
+                        <img src="assets/logo.png" alt="CoSweet Logo" class="w-full h-auto object-cover mix-blend-multiply">
                     </a>
                     <p class="text-sm leading-relaxed mb-8">Pemanis alami berkualitas murni dari alam Banyumas, menjaga harmoni rasa dan kesehatan.</p>
                     <div class="flex gap-4">
