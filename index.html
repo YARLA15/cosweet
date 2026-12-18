@@ -35,6 +35,8 @@
     
     <!-- Data Berita & Edukasi (Single Source of Truth) -->
     <script src="berita-data.js"></script>
+    <!-- Kamus 2 Bahasa (Indonesia & English) -->
+    <script src="i18n.js"></script>
 </head>
 <body class="bg-cream font-sans text-gray-800 antialiased selection:bg-sage selection:text-white relative">
     
@@ -55,20 +57,31 @@
                 </div>
                 
                 <!-- Desktop Menu -->
-                <nav class="hidden md:flex items-center md:space-x-3.5 lg:space-x-7 xl:space-x-8 shrink-0" id="desktop-nav">
-                    <a href="#home" class="nav-link py-1 whitespace-nowrap">Home</a>
-                    <a href="#about" class="nav-link py-1 whitespace-nowrap">About Us</a>
-                    <a href="#products" class="nav-link py-1 whitespace-nowrap">Products</a>
-                    <a href="#certifications" class="nav-link py-1 whitespace-nowrap">Sertifikasi</a>
-                    <a href="#news" class="nav-link py-1 whitespace-nowrap">Our News</a>
-                    <a href="#contact" class="nav-link py-1 whitespace-nowrap">Contact</a>
-                    <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20dengan%20produk%20gula%20kelapa%20alami..." target="_blank" class="btn-wa-header px-3.5 lg:px-6 py-2 lg:py-2.5 rounded-full flex items-center gap-2 whitespace-nowrap text-xs md:text-sm lg:text-base">
-                        <i class="fa-brands fa-whatsapp text-base lg:text-lg"></i> Hubungi WhatsApp
+                <nav class="hidden md:flex items-center md:space-x-3 lg:space-x-6 xl:space-x-7 shrink-0" id="desktop-nav">
+                    <a href="#home" class="nav-link py-1 whitespace-nowrap" data-i18n="navHome">Home</a>
+                    <a href="#about" class="nav-link py-1 whitespace-nowrap" data-i18n="navAbout">About Us</a>
+                    <a href="#products" class="nav-link py-1 whitespace-nowrap" data-i18n="navProducts">Products</a>
+                    <a href="#certifications" class="nav-link py-1 whitespace-nowrap" data-i18n="navCerts">Sertifikasi</a>
+                    <a href="#news" class="nav-link py-1 whitespace-nowrap" data-i18n="navNews">Our News</a>
+                    <a href="#contact" class="nav-link py-1 whitespace-nowrap" data-i18n="navContact">Contact</a>
+
+                    <!-- Language Switcher (Desktop) -->
+                    <div class="lang-switcher flex items-center bg-forest/10 border border-forest/15 rounded-full p-0.5 shrink-0" role="group" aria-label="Language switcher">
+                        <button type="button" data-lang-btn="id" onclick="setLanguage('id')" class="lang-btn active px-2.5 py-1 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer">ID</button>
+                        <button type="button" data-lang-btn="en" onclick="setLanguage('en')" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer">EN</button>
+                    </div>
+
+                    <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20dengan%20produk%20gula%20kelapa%20alami..." data-i18n-wa="waGeneral" target="_blank" class="btn-wa-header px-3.5 lg:px-5 py-2 lg:py-2.5 rounded-full flex items-center gap-2 whitespace-nowrap text-xs md:text-sm lg:text-base">
+                        <i class="fa-brands fa-whatsapp text-base lg:text-lg"></i> <span data-i18n="navWaBtn">Hubungi WhatsApp</span>
                     </a>
                 </nav>
 
-                <!-- Mobile Menu Button -->
-                <div class="md:hidden flex items-center">
+                <!-- Mobile Controls: Language Switcher + Menu Button -->
+                <div class="md:hidden flex items-center gap-2">
+                    <div class="lang-switcher flex items-center bg-forest/10 border border-forest/15 rounded-full p-0.5" role="group" aria-label="Language switcher">
+                        <button type="button" data-lang-btn="id" onclick="setLanguage('id')" class="lang-btn active px-2.5 py-1 rounded-full text-xs font-bold transition-all duration-200">ID</button>
+                        <button type="button" data-lang-btn="en" onclick="setLanguage('en')" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all duration-200">EN</button>
+                    </div>
                     <button id="mobile-menu-button" class="text-forest hover:text-sage focus:outline-none p-2 rounded-xl bg-white/40 shadow-sm border border-white/60">
                         <i class="fa-solid fa-bars text-2xl"></i>
                     </button>
@@ -78,14 +91,14 @@
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-cream/98 backdrop-blur-md border-t border-forest/10 shadow-xl">
             <div class="px-5 pt-3 pb-6 space-y-2">
-                <a href="#home" class="nav-link block px-3 py-2 rounded-md text-base font-semibold hover:bg-sage/10">Home</a>
-                <a href="#about" class="nav-link block px-3 py-2 rounded-md text-base font-semibold hover:bg-sage/10">About Us</a>
-                <a href="#products" class="nav-link block px-3 py-2 rounded-md text-base font-semibold hover:bg-sage/10">Products</a>
-                <a href="#certifications" class="nav-link block px-3 py-2 rounded-md text-base font-semibold hover:bg-sage/10">Sertifikasi</a>
-                <a href="#news" class="nav-link block px-3 py-2 rounded-md text-base font-semibold hover:bg-sage/10">Our News</a>
-                <a href="#contact" class="nav-link block px-3 py-2 rounded-md text-base font-semibold hover:bg-sage/10">Contact</a>
-                <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20dengan%20produk%20gula%20kelapa%20alami..." target="_blank" class="btn-wa-header block px-4 py-3 mt-4 text-center rounded-full text-base">
-                    <i class="fa-brands fa-whatsapp mr-2 text-lg"></i>Hubungi via WhatsApp
+                <a href="#home" class="nav-link block px-3 py-2 rounded-md text-base font-semibold hover:bg-sage/10" data-i18n="navHome">Home</a>
+                <a href="#about" class="nav-link block px-3 py-2 rounded-md text-base font-semibold hover:bg-sage/10" data-i18n="navAbout">About Us</a>
+                <a href="#products" class="nav-link block px-3 py-2 rounded-md text-base font-semibold hover:bg-sage/10" data-i18n="navProducts">Products</a>
+                <a href="#certifications" class="nav-link block px-3 py-2 rounded-md text-base font-semibold hover:bg-sage/10" data-i18n="navCerts">Sertifikasi</a>
+                <a href="#news" class="nav-link block px-3 py-2 rounded-md text-base font-semibold hover:bg-sage/10" data-i18n="navNews">Our News</a>
+                <a href="#contact" class="nav-link block px-3 py-2 rounded-md text-base font-semibold hover:bg-sage/10" data-i18n="navContact">Contact</a>
+                <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20dengan%20produk%20gula%20kelapa%20alami..." data-i18n-wa="waGeneral" target="_blank" class="btn-wa-header block px-4 py-3 mt-4 text-center rounded-full text-base">
+                    <i class="fa-brands fa-whatsapp mr-2 text-lg"></i><span data-i18n="mobileWaBtn">Hubungi via WhatsApp</span>
                 </a>
             </div>
         </div>
@@ -103,18 +116,18 @@
             <div class="grid md:grid-cols-12 gap-10 md:gap-8 xl:gap-12 items-center">
                 <!-- Left Column: Typography & CTAs -->
                 <div class="md:col-span-7 text-cream reveal-left">
-                    <h1 class="text-3xl sm:text-4xl md:text-[2.5rem] lg:text-5xl xl:text-6xl font-heading font-bold leading-tight mb-5 md:mb-6 text-white drop-shadow-md">
+                    <h1 class="text-3xl sm:text-4xl md:text-[2.5rem] lg:text-5xl xl:text-6xl font-heading font-bold leading-tight mb-5 md:mb-6 text-white drop-shadow-md" data-i18n-html="heroTitle">
                         Keharmonisan Rasa Manis Alami &amp; Sehat bersama CoSweet
                     </h1>
-                    <p class="text-base sm:text-lg md:text-lg lg:text-xl text-cream/90 mb-7 md:mb-8 max-w-xl leading-relaxed font-normal">
+                    <p class="text-base sm:text-lg md:text-lg lg:text-xl text-cream/90 mb-7 md:mb-8 max-w-xl leading-relaxed font-normal" data-i18n="heroSubtitle">
                         Mempromosikan gula kelapa alami kualitas terbaik yang diproduksi secara higienis dari nira kelapa pilihan Karanglewas, Banyumas.
                     </p>
                     <div class="flex flex-col sm:flex-row flex-wrap gap-3 md:gap-4">
-                        <a href="#products" class="bg-caramel hover:bg-caramelDark text-white px-6 lg:px-8 py-3.5 rounded-full font-semibold transition text-center shadow-lg shadow-caramel/30 text-sm sm:text-base lg:text-lg hover:scale-105 duration-200 whitespace-nowrap">
+                        <a href="#products" class="bg-caramel hover:bg-caramelDark text-white px-6 lg:px-8 py-3.5 rounded-full font-semibold transition text-center shadow-lg shadow-caramel/30 text-sm sm:text-base lg:text-lg hover:scale-105 duration-200 whitespace-nowrap" data-i18n="heroBtnProducts">
                             Lihat Produk
                         </a>
-                        <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20dengan%20produk%20gula%20kelapa%20alami..." target="_blank" class="bg-transparent hover:bg-white/10 text-white px-6 lg:px-8 py-3.5 rounded-full font-semibold transition text-center border-2 border-white/30 backdrop-blur-sm text-sm sm:text-base lg:text-lg hover:scale-105 duration-200 flex items-center justify-center gap-2 whitespace-nowrap">
-                            <i class="fa-brands fa-whatsapp text-xl lg:text-2xl text-[#25D366]"></i> Pesan via WhatsApp
+                        <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20dengan%20produk%20gula%20kelapa%20alami..." data-i18n-wa="waGeneral" target="_blank" class="bg-transparent hover:bg-white/10 text-white px-6 lg:px-8 py-3.5 rounded-full font-semibold transition text-center border-2 border-white/30 backdrop-blur-sm text-sm sm:text-base lg:text-lg hover:scale-105 duration-200 flex items-center justify-center gap-2 whitespace-nowrap">
+                            <i class="fa-brands fa-whatsapp text-xl lg:text-2xl text-[#25D366]"></i> <span data-i18n="heroBtnWa">Pesan via WhatsApp</span>
                         </a>
                     </div>
                 </div>
@@ -147,9 +160,9 @@
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
-                <h2 class="text-forest font-heading font-bold text-3xl md:text-4xl mb-4">Tentang CoSweet</h2>
+                <h2 class="text-forest font-heading font-bold text-3xl md:text-4xl mb-4" data-i18n="aboutTitle">Tentang CoSweet</h2>
                 <div class="w-20 h-1.5 rounded-full bg-caramel mx-auto mb-6"></div>
-                <p class="text-gray-600 text-lg leading-relaxed">
+                <p class="text-gray-600 text-lg leading-relaxed" data-i18n="aboutDesc">
                     Didirikan pada tahun 2015 oleh Elly Anggraeni di Karanglewas, Banyumas, CoSweet lahir dari komitmen untuk menghadirkan pemanis alami yang sehat dan berkualitas tinggi, sekaligus memberdayakan komunitas penderes lokal.
                 </p>
             </div>
@@ -161,8 +174,8 @@
                     <div class="w-20 h-20 mx-auto bg-sage/10 rounded-full flex items-center justify-center text-forest text-3xl mb-6 group-hover:bg-forest group-hover:text-cream transition duration-300 group-hover:scale-110">
                         <i class="fa-solid fa-leaf"></i>
                     </div>
-                    <h3 class="font-bold text-xl text-forest mb-3">100% Alami</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">Low Glycemic Index (GI), lebih sehat dan aman untuk menjaga stabilitas gula darah Anda.</p>
+                    <h3 class="font-bold text-xl text-forest mb-3" data-i18n="aboutCard1Title">100% Alami</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed" data-i18n="aboutCard1Desc">Low Glycemic Index (GI), lebih sehat dan aman untuk menjaga stabilitas gula darah Anda.</p>
                 </div>
                 
                 <!-- Card 2 -->
@@ -170,8 +183,8 @@
                     <div class="w-20 h-20 mx-auto bg-sage/10 rounded-full flex items-center justify-center text-forest text-3xl mb-6 group-hover:bg-forest group-hover:text-cream transition duration-300 group-hover:scale-110">
                         <i class="fa-solid fa-pump-soap"></i>
                     </div>
-                    <h3 class="font-bold text-xl text-forest mb-3">Higienis</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">Diproduksi secara higienis sejak 2015 dengan standar kebersihan tinggi di setiap tahapan.</p>
+                    <h3 class="font-bold text-xl text-forest mb-3" data-i18n="aboutCard2Title">Higienis</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed" data-i18n="aboutCard2Desc">Diproduksi secara higienis sejak 2015 dengan standar kebersihan tinggi di setiap tahapan.</p>
                 </div>
 
                 <!-- Card 3 -->
@@ -179,8 +192,8 @@
                     <div class="w-20 h-20 mx-auto bg-sage/10 rounded-full flex items-center justify-center text-forest text-3xl mb-6 group-hover:bg-forest group-hover:text-cream transition duration-300 group-hover:scale-110">
                         <i class="fa-solid fa-certificate"></i>
                     </div>
-                    <h3 class="font-bold text-xl text-forest mb-3">Sertifikasi</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">Memenuhi standar kualitas produk alami yang diakui untuk keamanan dan mutu produk.</p>
+                    <h3 class="font-bold text-xl text-forest mb-3" data-i18n="aboutCard3Title">Sertifikasi</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed" data-i18n="aboutCard3Desc">Memenuhi standar kualitas produk alami yang diakui untuk keamanan dan mutu produk.</p>
                 </div>
 
                 <!-- Card 4 -->
@@ -188,8 +201,8 @@
                     <div class="w-20 h-20 mx-auto bg-sage/10 rounded-full flex items-center justify-center text-forest text-3xl mb-6 group-hover:bg-forest group-hover:text-cream transition duration-300 group-hover:scale-110">
                         <i class="fa-solid fa-people-carry-box"></i>
                     </div>
-                    <h3 class="font-bold text-xl text-forest mb-3">Pemberdayaan</h3>
-                    <p class="text-gray-600 text-sm leading-relaxed">Berkomitmen memberdayakan dan meningkatkan kesejahteraan petani & penderes lokal Banjarnegara.</p>
+                    <h3 class="font-bold text-xl text-forest mb-3" data-i18n="aboutCard4Title">Pemberdayaan</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed" data-i18n-html="aboutCard4Desc">Berkomitmen memberdayakan dan meningkatkan kesejahteraan petani &amp; penderes lokal Banjarnegara.</p>
                 </div>
             </div>
         </div>
@@ -203,13 +216,13 @@
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <!-- Header Section (Minimalist & Refined) -->
             <div class="text-center max-w-2xl mx-auto mb-10 md:mb-12 reveal-on-scroll">
-                <span class="text-xs uppercase tracking-[0.45em] font-medium text-caramel block mb-3">
+                <span class="text-xs uppercase tracking-[0.45em] font-medium text-caramel block mb-3" data-i18n="videoEyebrow">
                     Video Profil
                 </span>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-heading font-medium text-white tracking-tight">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-heading font-medium text-white tracking-tight" data-i18n="videoTitle">
                     Mengenal Lebih Dekat CoSweet
                 </h2>
-                <p class="text-cream/75 text-sm sm:text-base font-light leading-relaxed mt-4">
+                <p class="text-cream/75 text-sm sm:text-base font-light leading-relaxed mt-4" data-i18n="videoDesc">
                     Kisah dedikasi bersama para penderes lokal Banjarnegara dalam mengolah nira murni kelapa menjadi gula alami berkualitas ekspor.
                 </p>
             </div>
@@ -236,9 +249,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row justify-between items-end mb-12 reveal-on-scroll">
                 <div class="max-w-2xl">
-                    <h2 class="text-forest font-heading font-bold text-3xl md:text-4xl mb-4">Katalog Produk</h2>
+                    <h2 class="text-forest font-heading font-bold text-3xl md:text-4xl mb-4" data-i18n="productsTitle">Katalog Produk</h2>
                     <div class="w-20 h-1.5 rounded-full bg-caramel mb-6"></div>
-                    <p class="text-gray-600 text-lg">Pilihan gula kelapa alami terbaik kami untuk kebutuhan dapur rumahan hingga industri makanan & minuman.</p>
+                    <p class="text-gray-600 text-lg" data-i18n-html="productsDesc">Pilihan gula kelapa alami terbaik kami untuk kebutuhan dapur rumahan hingga industri makanan &amp; minuman.</p>
                 </div>
             </div>
 
@@ -249,25 +262,25 @@
                         <img src="assets/gula-semut-kristal.png" alt="Gula Kelapa Kristal / Semut" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
                         <div class="absolute top-4 right-4 bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
-                            <i class="fa-solid fa-fire mr-1"></i> Best Seller
+                            <i class="fa-solid fa-fire mr-1"></i> <span data-i18n="badgeBestSeller">Best Seller</span>
                         </div>
                         <div class="absolute top-4 left-4 bg-forest text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow-md">
-                            <i class="fa-solid fa-check-circle"></i> 100% Alami
+                            <i class="fa-solid fa-check-circle"></i> <span data-i18n="badgeNatural">100% Alami</span>
                         </div>
                     </div>
                     <div class="p-6 xl:p-8 flex-1 flex flex-col">
-                        <h3 class="font-bold text-xl xl:text-2xl text-forest mb-2">Cosweet Coconut Sugar Powder</h3>
-                        <p class="text-sage text-xs sm:text-sm font-semibold mb-3 bg-sage/10 inline-block px-3 py-1 rounded-md w-fit">Varian: 250g | 500g | 1kg</p>
-                        <p class="text-gray-600 text-xs sm:text-sm mb-6 flex-1 leading-relaxed">Gula kelapa alami bentuk kristal halus, mudah larut, dan cocok sebagai pengganti gula pasir untuk minuman, baking, maupun masakan.</p>
+                        <h3 class="font-bold text-xl xl:text-2xl text-forest mb-2" data-i18n="prod1Title">Cosweet Coconut Sugar Powder</h3>
+                        <p class="text-sage text-xs sm:text-sm font-semibold mb-3 bg-sage/10 inline-block px-3 py-1 rounded-md w-fit" data-i18n="prod1Variant">Varian: 250g | 500g | 1kg</p>
+                        <p class="text-gray-600 text-xs sm:text-sm mb-6 flex-1 leading-relaxed" data-i18n="prod1Desc">Gula kelapa alami bentuk kristal halus, mudah larut, dan cocok sebagai pengganti gula pasir untuk minuman, baking, maupun masakan.</p>
                         <div class="flex items-end justify-between mb-6 border-t border-gray-200 pt-4 mt-auto">
                             <div>
-                                <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Mulai dari</p>
-                                <p class="text-2xl xl:text-3xl font-bold text-caramelDark">Rp 25.000</p>
+                                <p class="text-xs text-gray-500 uppercase tracking-wider mb-1" data-i18n="priceStartingFrom">Mulai dari</p>
+                                <p class="text-2xl xl:text-3xl font-bold text-caramelDark" data-i18n="prod1Price">Rp 25.000</p>
                             </div>
                         </div>
                         <div class="mt-auto pt-2">
-                            <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20untuk%20memesan%20Cosweet%20Coconut%20Sugar%20Powder..." target="_blank" class="w-full bg-[#25D366] hover:bg-[#20ba59] text-white py-3.5 rounded-xl text-center font-bold transition flex justify-center items-center gap-2.5 shadow-md shadow-[#25D366]/25 hover:-translate-y-0.5 text-sm sm:text-base">
-                                <i class="fa-brands fa-whatsapp text-xl"></i> Pesan via WhatsApp
+                            <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20untuk%20memesan%20Cosweet%20Coconut%20Sugar%20Powder..." data-i18n-wa="waProduct1" target="_blank" class="w-full bg-[#25D366] hover:bg-[#20ba59] text-white py-3.5 rounded-xl text-center font-bold transition flex justify-center items-center gap-2.5 shadow-md shadow-[#25D366]/25 hover:-translate-y-0.5 text-sm sm:text-base">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> <span data-i18n="btnOrderWa">Pesan via WhatsApp</span>
                             </a>
                         </div>
                     </div>
@@ -279,25 +292,25 @@
                         <img src="assets/jar-coconut-sugar.png" alt="Cosweet Coconut Sugar Cube" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
                         <div class="absolute top-4 right-4 bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
-                            <i class="fa-solid fa-fire mr-1"></i> Best Seller
+                            <i class="fa-solid fa-fire mr-1"></i> <span data-i18n="badgeBestSeller">Best Seller</span>
                         </div>
                         <div class="absolute top-4 left-4 bg-forest text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow-md">
-                            <i class="fa-solid fa-check-circle"></i> 100% Alami
+                            <i class="fa-solid fa-check-circle"></i> <span data-i18n="badgeNatural">100% Alami</span>
                         </div>
                     </div>
                     <div class="p-6 xl:p-8 flex-1 flex flex-col">
-                        <h3 class="font-bold text-xl xl:text-2xl text-forest mb-2">Cosweet Coconut Sugar Cube</h3>
-                        <p class="text-sage text-xs sm:text-sm font-semibold mb-3 bg-sage/10 inline-block px-3 py-1 rounded-md w-fit">Varian: 500g | 1kg (Batok / Koin)</p>
-                        <p class="text-gray-600 text-xs sm:text-sm mb-6 flex-1 leading-relaxed">Gula merah kelapa cetak tradisional dengan cita rasa karamel otentik. Sangat cocok untuk masakan Nusantara, bumbu rujak, dan jajanan pasar.</p>
+                        <h3 class="font-bold text-xl xl:text-2xl text-forest mb-2" data-i18n="prod2Title">Cosweet Coconut Sugar Cube</h3>
+                        <p class="text-sage text-xs sm:text-sm font-semibold mb-3 bg-sage/10 inline-block px-3 py-1 rounded-md w-fit" data-i18n="prod2Variant">Varian: 500g | 1kg (Batok / Koin)</p>
+                        <p class="text-gray-600 text-xs sm:text-sm mb-6 flex-1 leading-relaxed" data-i18n="prod2Desc">Gula merah kelapa cetak tradisional dengan cita rasa karamel otentik. Sangat cocok untuk masakan Nusantara, bumbu rujak, dan jajanan pasar.</p>
                         <div class="flex items-end justify-between mb-6 border-t border-gray-200 pt-4 mt-auto">
                             <div>
-                                <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Mulai dari</p>
-                                <p class="text-2xl xl:text-3xl font-bold text-caramelDark">Rp 20.000</p>
+                                <p class="text-xs text-gray-500 uppercase tracking-wider mb-1" data-i18n="priceStartingFrom">Mulai dari</p>
+                                <p class="text-2xl xl:text-3xl font-bold text-caramelDark" data-i18n="prod2Price">Rp 20.000</p>
                             </div>
                         </div>
                         <div class="mt-auto pt-2">
-                            <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20untuk%20memesan%20Cosweet%20Coconut%20Sugar%20Cube..." target="_blank" class="w-full bg-[#25D366] hover:bg-[#20ba59] text-white py-3.5 rounded-xl text-center font-bold transition flex justify-center items-center gap-2.5 shadow-md shadow-[#25D366]/25 hover:-translate-y-0.5 text-sm sm:text-base">
-                                <i class="fa-brands fa-whatsapp text-xl"></i> Pesan via WhatsApp
+                            <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20untuk%20memesan%20Cosweet%20Coconut%20Sugar%20Cube..." data-i18n-wa="waProduct2" target="_blank" class="w-full bg-[#25D366] hover:bg-[#20ba59] text-white py-3.5 rounded-xl text-center font-bold transition flex justify-center items-center gap-2.5 shadow-md shadow-[#25D366]/25 hover:-translate-y-0.5 text-sm sm:text-base">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> <span data-i18n="btnOrderWa">Pesan via WhatsApp</span>
                             </a>
                         </div>
                     </div>
@@ -309,25 +322,25 @@
                         <img src="assets/gula-semut-stik.png" alt="Gula Semut Stik" class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
                         <div class="absolute top-4 right-4 bg-orange-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md">
-                            <i class="fa-solid fa-fire mr-1"></i> Praktis
+                            <i class="fa-solid fa-fire mr-1"></i> <span data-i18n="badgePractical">Praktis</span>
                         </div>
                         <div class="absolute top-4 left-4 bg-forest text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow-md">
-                            <i class="fa-solid fa-check-circle"></i> 100% Alami
+                            <i class="fa-solid fa-check-circle"></i> <span data-i18n="badgeNatural">100% Alami</span>
                         </div>
                     </div>
                     <div class="p-6 xl:p-8 flex-1 flex flex-col">
-                        <h3 class="font-bold text-xl xl:text-2xl text-forest mb-2">Gula Semut Stik Sachet</h3>
-                        <p class="text-sage text-xs sm:text-sm font-semibold mb-3 bg-sage/10 inline-block px-3 py-1 rounded-md w-fit">Varian: Kemasan Sachet / Stick</p>
-                        <p class="text-gray-600 text-xs sm:text-sm mb-6 flex-1 leading-relaxed">Gula kelapa kristal kemasan sachet praktis sekali pakai. Sangat cocok untuk sajian kopi/teh di cafe, hotel, restoran, maupun saat bepergian.</p>
+                        <h3 class="font-bold text-xl xl:text-2xl text-forest mb-2" data-i18n="prod3Title">Gula Semut Stik Sachet</h3>
+                        <p class="text-sage text-xs sm:text-sm font-semibold mb-3 bg-sage/10 inline-block px-3 py-1 rounded-md w-fit" data-i18n="prod3Variant">Varian: Kemasan Sachet / Stick</p>
+                        <p class="text-gray-600 text-xs sm:text-sm mb-6 flex-1 leading-relaxed" data-i18n="prod3Desc">Gula kelapa kristal kemasan sachet praktis sekali pakai. Sangat cocok untuk sajian kopi/teh di cafe, hotel, restoran, maupun saat bepergian.</p>
                         <div class="flex items-end justify-between mb-6 border-t border-gray-200 pt-4 mt-auto">
                             <div>
-                                <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Mulai dari</p>
-                                <p class="text-2xl xl:text-3xl font-bold text-caramelDark">Rp 700 <span class="text-xs text-gray-500 font-normal">/ pcs</span></p>
+                                <p class="text-xs text-gray-500 uppercase tracking-wider mb-1" data-i18n="priceStartingFrom">Mulai dari</p>
+                                <p class="text-2xl xl:text-3xl font-bold text-caramelDark" data-i18n-html="prod3Price">Rp 700 <span class="text-xs text-gray-500 font-normal">/ pcs</span></p>
                             </div>
                         </div>
                         <div class="mt-auto pt-2">
-                            <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20untuk%20memesan%20Gula%20Semut%20Stik%20Sachet..." target="_blank" class="w-full bg-[#25D366] hover:bg-[#20ba59] text-white py-3.5 rounded-xl text-center font-bold transition flex justify-center items-center gap-2.5 shadow-md shadow-[#25D366]/25 hover:-translate-y-0.5 text-sm sm:text-base">
-                                <i class="fa-brands fa-whatsapp text-xl"></i> Pesan via WhatsApp
+                            <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20untuk%20memesan%20Gula%20Semut%20Stik%20Sachet..." data-i18n-wa="waProduct3" target="_blank" class="w-full bg-[#25D366] hover:bg-[#20ba59] text-white py-3.5 rounded-xl text-center font-bold transition flex justify-center items-center gap-2.5 shadow-md shadow-[#25D366]/25 hover:-translate-y-0.5 text-sm sm:text-base">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> <span data-i18n="btnOrderWa">Pesan via WhatsApp</span>
                             </a>
                         </div>
                     </div>
@@ -339,26 +352,26 @@
                         <img src="assets/organic-coconut-syrup.jpg" alt="Cosweet Coconut Syrup Alami" class="w-full h-full object-contain transition duration-700 group-hover:scale-105 filter drop-shadow-md">
                         <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300"></div>
                         <div class="absolute top-4 right-4 bg-caramel text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-md flex items-center gap-1">
-                            <i class="fa-solid fa-sparkles text-[10px]"></i> Premium
+                            <i class="fa-solid fa-sparkles text-[10px]"></i> <span data-i18n="badgePremium">Premium</span>
                         </div>
                         <div class="absolute top-4 left-4 bg-forest text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1 shadow-md">
-                            <i class="fa-solid fa-check-circle"></i> 100% Alami
+                            <i class="fa-solid fa-check-circle"></i> <span data-i18n="badgeNatural">100% Alami</span>
                         </div>
                     </div>
                     <div class="p-6 xl:p-8 flex-1 flex flex-col">
-                        <h3 class="font-bold text-xl xl:text-2xl text-forest mb-2">Cosweet Coconut Syrup Alami</h3>
-                        <p class="text-sage text-xs sm:text-sm font-semibold mb-3 bg-sage/10 inline-block px-3 py-1 rounded-md w-fit">Varian: 320g | Botol Kaca Flip-Top</p>
-                        <p class="text-gray-600 text-xs sm:text-sm mb-6 flex-1 leading-relaxed">Pemanis alami (Friendly Sweetener) dari 100% nira kelapa murni alami pilihan. Vegan-friendly, gluten-free, tanpa aditif buatan. Sempurna untuk topping waffle, pancake, &amp; aneka minuman.</p>
+                        <h3 class="font-bold text-xl xl:text-2xl text-forest mb-2" data-i18n="prod4Title">Cosweet Coconut Syrup Alami</h3>
+                        <p class="text-sage text-xs sm:text-sm font-semibold mb-3 bg-sage/10 inline-block px-3 py-1 rounded-md w-fit" data-i18n="prod4Variant">Varian: 320g | Botol Kaca Flip-Top</p>
+                        <p class="text-gray-600 text-xs sm:text-sm mb-6 flex-1 leading-relaxed" data-i18n-html="prod4Desc">Pemanis alami (Friendly Sweetener) dari 100% nira kelapa murni alami pilihan. Vegan-friendly, gluten-free, tanpa aditif buatan. Sempurna untuk topping waffle, pancake, &amp; aneka minuman.</p>
 
                         <div class="flex items-end justify-between mb-6 border-t border-gray-200 pt-4 mt-auto">
                             <div>
-                                <p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Mulai dari</p>
-                                <p class="text-2xl xl:text-3xl font-bold text-caramelDark">Rp 35.000</p>
+                                <p class="text-xs text-gray-500 uppercase tracking-wider mb-1" data-i18n="priceStartingFrom">Mulai dari</p>
+                                <p class="text-2xl xl:text-3xl font-bold text-caramelDark" data-i18n="prod4Price">Rp 35.000</p>
                             </div>
                         </div>
                         <div class="mt-auto pt-2">
-                            <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20untuk%20memesan%20Cosweet%20Coconut%20Syrup%20Alami%20320g..." target="_blank" class="w-full bg-[#25D366] hover:bg-[#20ba59] text-white py-3.5 rounded-xl text-center font-bold transition flex justify-center items-center gap-2.5 shadow-md shadow-[#25D366]/25 hover:-translate-y-0.5 text-sm sm:text-base">
-                                <i class="fa-brands fa-whatsapp text-xl"></i> Pesan via WhatsApp
+                            <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20untuk%20memesan%20Cosweet%20Coconut%20Syrup%20Alami%20320g..." data-i18n-wa="waProduct4" target="_blank" class="w-full bg-[#25D366] hover:bg-[#20ba59] text-white py-3.5 rounded-xl text-center font-bold transition flex justify-center items-center gap-2.5 shadow-md shadow-[#25D366]/25 hover:-translate-y-0.5 text-sm sm:text-base">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> <span data-i18n="btnOrderWa">Pesan via WhatsApp</span>
                             </a>
                         </div>
                     </div>
@@ -375,9 +388,9 @@
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-14 reveal-on-scroll">
-                <h2 class="text-forest font-heading font-bold text-3xl md:text-4xl mb-4">Sertifikasi Resmi Produk</h2>
+                <h2 class="text-forest font-heading font-bold text-3xl md:text-4xl mb-4" data-i18n="certsTitle">Sertifikasi Resmi Produk</h2>
                 <div class="w-20 h-1.5 rounded-full bg-caramel mx-auto mb-6"></div>
-                <p class="text-gray-600 text-base md:text-lg leading-relaxed">
+                <p class="text-gray-600 text-base md:text-lg leading-relaxed" data-i18n-html="certsDescHtml">
                     Selain sertifikasi organik dari <span class="font-bold text-forest">USDA</span> dan <span class="font-bold text-forest">EU</span>, <span class="font-bold text-forest">CoSweet Gula Kelapa</span> juga telah tersertifikasi <span class="font-semibold text-forest">Fair Trade</span>, <span class="font-semibold text-forest">BIOSUISSE</span>, <span class="font-semibold text-forest">HACCP</span>, <span class="font-semibold text-forest">Halal</span>, dan <span class="font-semibold text-forest">ISO 22000</span>.
                 </p>
             </div>
@@ -391,7 +404,7 @@
                     </div>
                     <div class="w-full">
                         <h3 class="font-heading font-bold text-forest text-base mb-1 group-hover:text-caramel transition">USDA Organic</h3>
-                        <p class="text-xs text-gray-500 font-medium">Standar Organik Amerika Serikat</p>
+                        <p class="text-xs text-gray-500 font-medium" data-i18n="cert1Desc">Standar Organik Amerika Serikat</p>
                     </div>
                 </div>
 
@@ -402,7 +415,7 @@
                     </div>
                     <div class="w-full">
                         <h3 class="font-heading font-bold text-forest text-base mb-1 group-hover:text-caramel transition">EU Organic</h3>
-                        <p class="text-xs text-gray-500 font-medium">Standar Organik Uni Eropa</p>
+                        <p class="text-xs text-gray-500 font-medium" data-i18n="cert2Desc">Standar Organik Uni Eropa</p>
                     </div>
                 </div>
 
@@ -413,7 +426,7 @@
                     </div>
                     <div class="w-full">
                         <h3 class="font-heading font-bold text-forest text-base mb-1 group-hover:text-caramel transition">Fair Trade</h3>
-                        <p class="text-xs text-gray-500 font-medium">Kesejahteraan &amp; Keadilan Petani</p>
+                        <p class="text-xs text-gray-500 font-medium" data-i18n-html="cert3Desc">Kesejahteraan &amp; Keadilan Petani</p>
                     </div>
                 </div>
 
@@ -424,7 +437,7 @@
                     </div>
                     <div class="w-full">
                         <h3 class="font-heading font-bold text-forest text-base mb-1 group-hover:text-caramel transition">BIOSUISSE</h3>
-                        <p class="text-xs text-gray-500 font-medium">Standar Organik Ketat Swiss</p>
+                        <p class="text-xs text-gray-500 font-medium" data-i18n="cert4Desc">Standar Organik Ketat Swiss</p>
                     </div>
                 </div>
 
@@ -435,7 +448,7 @@
                     </div>
                     <div class="w-full">
                         <h3 class="font-heading font-bold text-forest text-base mb-1 group-hover:text-caramel transition">HACCP</h3>
-                        <p class="text-xs text-gray-500 font-medium">Sistem Keamanan Pangan Kritis</p>
+                        <p class="text-xs text-gray-500 font-medium" data-i18n="cert5Desc">Sistem Keamanan Pangan Kritis</p>
                     </div>
                 </div>
 
@@ -446,7 +459,7 @@
                     </div>
                     <div class="w-full">
                         <h3 class="font-heading font-bold text-forest text-base mb-1 group-hover:text-caramel transition">Halal</h3>
-                        <p class="text-xs text-gray-500 font-medium">BPJPH Kemenag &amp; MUI</p>
+                        <p class="text-xs text-gray-500 font-medium" data-i18n-html="cert6Desc">BPJPH Kemenag &amp; MUI</p>
                     </div>
                 </div>
 
@@ -457,7 +470,7 @@
                     </div>
                     <div class="w-full">
                         <h3 class="font-heading font-bold text-forest text-base mb-1 group-hover:text-caramel transition">ISO 22000</h3>
-                        <p class="text-xs text-gray-500 font-medium">Manajemen Keamanan Pangan</p>
+                        <p class="text-xs text-gray-500 font-medium" data-i18n="cert7Desc">Manajemen Keamanan Pangan</p>
                     </div>
                 </div>
             </div>
@@ -468,9 +481,9 @@
     <section id="news" class="py-24 bg-cream">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
-                <h2 class="text-forest font-heading font-bold text-3xl md:text-4xl mb-4">Berita & Edukasi</h2>
+                <h2 class="text-forest font-heading font-bold text-3xl md:text-4xl mb-4" data-i18n-html="newsTitle">Berita &amp; Edukasi</h2>
                 <div class="w-20 h-1.5 rounded-full bg-caramel mx-auto mb-6"></div>
-                <p class="text-gray-600 text-lg">Temukan informasi seputar gaya hidup sehat, resep, dan cerita dari kebun kami.</p>
+                <p class="text-gray-600 text-lg" data-i18n="newsDesc">Temukan informasi seputar gaya hidup sehat, resep, dan cerita dari kebun kami.</p>
             </div>
 
             <!-- Grid Kartu Berita -->
@@ -610,7 +623,7 @@
 
                 <!-- Share Section -->
                 <div class="border-t border-gray-100 pt-6 mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <span class="text-sm font-bold text-forest">Bagikan Edukasi Ini:</span>
+                    <span class="text-sm font-bold text-forest" data-i18n="newsShareLabel">Bagikan Edukasi Ini:</span>
                     <div class="flex gap-2">
                         <a id="news-modal-share-wa" href="#" target="_blank" class="w-10 h-10 rounded-full bg-green-500 hover:bg-green-600 text-white flex items-center justify-center transition" title="Kirim ke WhatsApp">
                             <i class="fa-brands fa-whatsapp text-lg"></i>
@@ -622,14 +635,14 @@
                             <i class="fa-brands fa-x-twitter"></i>
                         </a>
                         <button type="button" onclick="copyArticleLink(this)" class="px-4 h-10 rounded-full bg-gray-100 hover:bg-forest hover:text-white text-gray-700 text-xs font-semibold flex items-center gap-1.5 transition">
-                            <i class="fa-solid fa-link"></i> <span>Salin Link</span>
+                            <i class="fa-solid fa-link"></i> <span data-i18n="newsCopyLink">Salin Link</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Other Articles Navigation -->
                 <div class="border-t border-gray-100 pt-8 mt-8">
-                    <h3 class="font-heading font-bold text-forest text-lg mb-4">Artikel Edukasi Lainnya</h3>
+                    <h3 class="font-heading font-bold text-forest text-lg mb-4" data-i18n="newsRelatedTitle">Artikel Edukasi Lainnya</h3>
                     <div id="news-modal-related" class="grid sm:grid-cols-2 gap-4">
                         <!-- Diisi otomatis artikel lainnya -->
                     </div>
@@ -653,10 +666,10 @@
                 <div class="grid md:grid-cols-2">
                     <!-- Contact Info -->
                     <div class="p-8 lg:p-16 bg-cream">
-                        <h2 class="text-forest font-heading font-bold text-3xl md:text-4xl mb-4">Hubungi Kami</h2>
+                        <h2 class="text-forest font-heading font-bold text-3xl md:text-4xl mb-4" data-i18n="contactTitle">Hubungi Kami</h2>
                         <div class="w-16 h-1.5 rounded-full bg-caramel mb-8"></div>
-                        <p class="text-gray-600 mb-10 text-lg leading-relaxed">
-                            Tertarik untuk menjadi agen, reseller, atau membutuhkan pasokan grosir untuk industri F&B Anda? Silakan hubungi kami untuk penawaran terbaik.
+                        <p class="text-gray-600 mb-10 text-lg leading-relaxed" data-i18n-html="contactDesc">
+                            Tertarik untuk menjadi agen, reseller, atau membutuhkan pasokan grosir untuk industri F&amp;B Anda? Silakan hubungi kami untuk penawaran terbaik.
                         </p>
 
                         <div class="space-y-8 mb-12">
@@ -665,8 +678,8 @@
                                     <i class="fa-solid fa-map-location-dot text-2xl"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-forest mb-1 text-lg">Alamat Produksi</h4>
-                                    <p class="text-gray-600 text-base leading-relaxed">
+                                    <h4 class="font-bold text-forest mb-1 text-lg" data-i18n="contactAddrLabel">Alamat Produksi</h4>
+                                    <p class="text-gray-600 text-base leading-relaxed" data-i18n-html="contactAddrValHtml">
                                         Karanglewas, Kabupaten Banyumas,<br>Jawa Tengah, Indonesia
                                     </p>
                                 </div>
@@ -677,7 +690,7 @@
                                     <i class="fa-solid fa-envelope text-2xl"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-forest mb-1 text-lg">Email</h4>
+                                    <h4 class="font-bold text-forest mb-1 text-lg" data-i18n="contactEmailLabel">Email</h4>
                                     <p class="text-gray-600 text-base">hello@cosweet.id</p>
                                 </div>
                             </div>
@@ -687,14 +700,14 @@
                                     <i class="fa-solid fa-clock text-2xl"></i>
                                 </div>
                                 <div>
-                                    <h4 class="font-bold text-forest mb-1 text-lg">Jam Operasional</h4>
-                                    <p class="text-gray-600 text-base">Senin - Sabtu: 08.00 - 16.00 WIB</p>
+                                    <h4 class="font-bold text-forest mb-1 text-lg" data-i18n="contactHoursLabel">Jam Operasional</h4>
+                                    <p class="text-gray-600 text-base" data-i18n="contactHoursVal">Senin - Sabtu: 08.00 - 16.00 WIB</p>
                                 </div>
                             </div>
                         </div>
 
-                        <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20dengan%20produk%20gula%20kelapa%20alami..." target="_blank" class="inline-flex items-center gap-3 bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-xl font-bold transition shadow-lg shadow-green-500/30 w-full sm:w-auto justify-center hover:-translate-y-1">
-                            <i class="fa-brands fa-whatsapp text-2xl"></i> Hubungi via WhatsApp
+                        <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20dengan%20produk%20gula%20kelapa%20alami..." data-i18n-wa="waGeneral" target="_blank" class="inline-flex items-center gap-3 bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-xl font-bold transition shadow-lg shadow-green-500/30 w-full sm:w-auto justify-center hover:-translate-y-1">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i> <span data-i18n="contactBtnWa">Hubungi via WhatsApp</span>
                         </a>
                     </div>
                     
@@ -716,7 +729,7 @@
                     <a href="#" class="inline-flex items-center justify-center mb-8 w-44 md:w-52 h-20 md:h-24 bg-white rounded-2xl shadow-lg px-4 overflow-hidden">
                         <img src="assets/logo.png" alt="CoSweet Logo" class="w-full h-auto object-cover mix-blend-multiply">
                     </a>
-                    <p class="text-sm leading-relaxed mb-8">Pemanis alami berkualitas murni dari alam Banyumas, menjaga harmoni rasa dan kesehatan.</p>
+                    <p class="text-sm leading-relaxed mb-8" data-i18n="footerTagline">Pemanis alami berkualitas murni dari alam Banyumas, menjaga harmoni rasa dan kesehatan.</p>
                     <div class="flex gap-4">
                         <a href="https://www.instagram.com/cosweetcosweet/" class="w-10 h-10 rounded-full bg-forest flex items-center justify-center hover:bg-caramel hover:text-white transition text-cream">
                             <i class="fa-brands fa-instagram"></i>
@@ -731,34 +744,34 @@
                 </div>
                 
                 <div>
-                    <h4 class="text-white font-bold mb-6 font-heading text-lg">Menu Navigasi</h4>
+                    <h4 class="text-white font-bold mb-6 font-heading text-lg" data-i18n="footerNavTitle">Menu Navigasi</h4>
                     <ul class="space-y-3 text-sm">
-                        <li><a href="#home" class="hover:text-sage transition">Home</a></li>
-                        <li><a href="#about" class="hover:text-sage transition">Tentang Kami</a></li>
-                        <li><a href="#video-profile" class="hover:text-sage transition">Video Profil</a></li>
-                        <li><a href="#products" class="hover:text-sage transition">Produk</a></li>
-                        <li><a href="#news" class="hover:text-sage transition">Berita Edukasi</a></li>
+                        <li><a href="#home" class="hover:text-sage transition" data-i18n="footerNavHome">Home</a></li>
+                        <li><a href="#about" class="hover:text-sage transition" data-i18n="footerNavAbout">Tentang Kami</a></li>
+                        <li><a href="#video-profile" class="hover:text-sage transition" data-i18n="footerNavVideo">Video Profil</a></li>
+                        <li><a href="#products" class="hover:text-sage transition" data-i18n="footerNavProducts">Produk</a></li>
+                        <li><a href="#news" class="hover:text-sage transition" data-i18n-html="footerNavNews">Berita Edukasi</a></li>
                     </ul>
                 </div>
                 
                 <div>
-                    <h4 class="text-white font-bold mb-6 font-heading text-lg">Layanan</h4>
+                    <h4 class="text-white font-bold mb-6 font-heading text-lg" data-i18n="footerServiceTitle">Layanan</h4>
                     <ul class="space-y-3 text-sm">
-                        <li><a href="#" class="hover:text-sage transition">Pembelian Grosir</a></li>
-                        <li><a href="#" class="hover:text-sage transition">Kemitraan (Reseller)</a></li>
-                        <li><a href="#" class="hover:text-sage transition">Katalog PDF</a></li>
-                        <li><a href="#contact" class="hover:text-sage transition">Hubungi CS</a></li>
+                        <li><a href="#" class="hover:text-sage transition" data-i18n-html="footerServiceWholesale">Pembelian Grosir</a></li>
+                        <li><a href="#" class="hover:text-sage transition" data-i18n-html="footerServiceReseller">Kemitraan (Reseller)</a></li>
+                        <li><a href="#" class="hover:text-sage transition" data-i18n="footerServiceCatalog">Katalog PDF</a></li>
+                        <li><a href="#contact" class="hover:text-sage transition" data-i18n="footerServiceCS">Hubungi CS</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="text-white font-bold mb-6 font-heading text-lg">Pemesanan Langsung</h4>
+                    <h4 class="text-white font-bold mb-6 font-heading text-lg" data-i18n="footerOrderTitle">Pemesanan Langsung</h4>
                     <div class="flex flex-col gap-3">
-                        <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20dengan%20produk%20gula%20kelapa%20alami..." target="_blank" class="inline-flex items-center gap-3 bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/40 text-white px-5 py-3 rounded-xl font-bold transition">
-                            <i class="fa-brands fa-whatsapp text-[#25D366] text-2xl"></i> WhatsApp Official
+                        <a href="https://wa.me/6281234567890?text=Halo%20CoSweet,%20saya%20tertarik%20dengan%20produk%20gula%20kelapa%20alami..." data-i18n-wa="waGeneral" target="_blank" class="inline-flex items-center gap-3 bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/40 text-white px-5 py-3 rounded-xl font-bold transition">
+                            <i class="fa-brands fa-whatsapp text-[#25D366] text-2xl"></i> <span data-i18n="footerOrderWa">WhatsApp Official</span>
                         </a>
                         <a href="#contact" class="inline-flex items-center gap-3 bg-white/10 hover:bg-white/20 text-white px-5 py-3 rounded-xl font-bold transition">
-                            <i class="fa-solid fa-envelope text-caramel text-xl"></i> Hubungi / Kirim Pesan
+                            <i class="fa-solid fa-envelope text-caramel text-xl"></i> <span data-i18n="footerOrderMsg">Hubungi / Kirim Pesan</span>
                         </a>
                     </div>
                 </div>
@@ -767,8 +780,8 @@
             <div class="border-t border-forest pt-8 flex flex-col md:flex-row justify-between items-center text-sm">
                 <p>&copy; 2015-2026 CoSweet. All Rights Reserved.</p>
                 <div class="flex gap-6 mt-4 md:mt-0">
-                    <a href="#" class="hover:text-white transition">Privacy Policy</a>
-                    <a href="#" class="hover:text-white transition">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition" data-i18n="footerPrivacy">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition" data-i18n="footerTerms">Terms of Service</a>
                 </div>
             </div>
         </div>

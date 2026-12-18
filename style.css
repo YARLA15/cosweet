@@ -166,6 +166,20 @@
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Language Switcher Pill (ID | EN) */
+.lang-btn {
+    color: #2d4a22;
+    background: transparent;
+}
+.lang-btn:hover:not(.active) {
+    color: #c68e17;
+}
+.lang-btn.active {
+    background-color: #2d4a22;
+    color: #fdfbf7;
+    box-shadow: 0 2px 6px rgba(45, 74, 34, 0.25);
+}
+
 .btn-wa-header:hover {
     background-color: #20ba59;
     box-shadow: 0 6px 20px 0 rgba(37, 211, 102, 0.6), 0 2px 6px rgba(0, 0, 0, 0.1);

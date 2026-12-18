@@ -188,17 +188,118 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Inisialisasi tampilan berita dari file berita-data.js
-    renderNewsGrid();
+    // Inisialisasi bahasa (URL ?lang=en/id -> localStorage -> default 'id') & berita
+    initLanguage();
 });
 
 // ==========================================
-// 10. SISTEM PUSAT BERITA & EDUKASI DINAMIS
+// 10. SISTEM 2 BAHASA (INDONESIA & ENGLISH)
+// ==========================================
+let currentLang = 'id';
+let activeNewsId = null;
+
+function getDict(lang) {
+    const dictMap = window.COSWEET_I18N || {};
+    return dictMap[lang] || dictMap.id || {};
+}
+
+function getActiveNewsList() {
+    const byLang = window.BERITA_DATA_BY_LANG;
+    if (byLang && byLang[currentLang]) {
+        return byLang[currentLang];
+    }
+    return window.BERITA_DATA || (typeof BERITA_DATA !== 'undefined' ? BERITA_DATA : []);
+}
+
+function initLanguage() {
+    let initial = 'id';
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = (params.get('lang') || '').toLowerCase();
+        const savedLang = (localStorage.getItem('cosweet_lang') || '').toLowerCase();
+        if (urlLang === 'en' || urlLang === 'id') {
+            initial = urlLang;
+        } else if (savedLang === 'en' || savedLang === 'id') {
+            initial = savedLang;
+        }
+    } catch (e) {
+        initial = 'id';
+    }
+    setLanguage(initial);
+}
+
+function setLanguage(lang) {
+    if (lang !== 'id' && lang !== 'en') lang = 'id';
+    currentLang = lang;
+
+    try {
+        localStorage.setItem('cosweet_lang', lang);
+    } catch (e) {}
+
+    const dict = getDict(lang);
+
+    // Update atribut html lang & judul halaman
+    document.documentElement.lang = lang;
+    if (dict.pageTitle) {
+        document.title = dict.pageTitle;
+    }
+
+    // Update teks biasa (data-i18n)
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+        }
+    });
+
+    // Update teks dengan markup HTML (data-i18n-html)
+    document.querySelectorAll('[data-i18n-html]').forEach(el => {
+        const key = el.getAttribute('data-i18n-html');
+        if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+        }
+    });
+
+    // Update tautan WhatsApp agar pesan otomatis sesuai bahasa aktif
+    document.querySelectorAll('[data-i18n-wa]').forEach(el => {
+        const key = el.getAttribute('data-i18n-wa');
+        if (dict[key]) {
+            el.href = `https://wa.me/6281234567890?text=${encodeURIComponent(dict[key])}`;
+        }
+    });
+
+    // Update tombol back-to-top aria-label
+    const backBtn = document.getElementById('back-to-top');
+    if (backBtn && dict.backToTopAria) {
+        backBtn.setAttribute('aria-label', dict.backToTopAria);
+    }
+
+    // Update status aktif tombol bahasa (desktop & mobile)
+    document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-lang-btn') === lang;
+        btn.classList.toggle('active', isCurrent);
+        btn.setAttribute('aria-pressed', isCurrent ? 'true' : 'false');
+    });
+
+    // Render ulang kartu berita sesuai bahasa aktif
+    renderNewsGrid();
+
+    // Jika modal berita sedang terbuka, perbarui isinya ke bahasa baru
+    const modal = document.getElementById('news-modal');
+    if (modal && !modal.classList.contains('hidden') && activeNewsId) {
+        openNewsModal(activeNewsId);
+    }
+}
+
+window.setLanguage = setLanguage;
+
+// ==========================================
+// 11. SISTEM PUSAT BERITA & EDUKASI DINAMIS
 // ==========================================
 
 // Helper: Cari data artikel berdasarkan id
 function findArticle(identifier) {
-    const list = window.BERITA_DATA || (typeof BERITA_DATA !== 'undefined' ? BERITA_DATA : []);
+    const list = getActiveNewsList();
     if (!list || !list.length) return null;
     if (!identifier) return list[0];
 
@@ -216,8 +317,11 @@ function renderNewsGrid() {
     const container = document.getElementById('news-grid');
     if (!container) return;
 
-    const list = window.BERITA_DATA || (typeof BERITA_DATA !== 'undefined' ? BERITA_DATA : []);
+    const list = getActiveNewsList();
     if (!list || list.length === 0) return;
+
+    const dict = getDict(currentLang);
+    const readMoreLabel = dict.newsReadMore || 'Baca Selengkapnya';
 
     container.innerHTML = list.map(item => `
         <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition duration-300 group flex flex-col cursor-pointer" onclick="openNewsModal('${item.id}')">
@@ -227,7 +331,7 @@ function renderNewsGrid() {
                     <i class="fa-solid ${item.kategoriIcon || 'fa-tag'} text-xs"></i> ${item.kategori}
                 </div>
             </div>
-            <div class="p-8 flex-1 flex flex-col justify-between">
+            <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between">
                 <div>
                     <p class="text-sage text-sm font-semibold mb-3 flex items-center gap-2">
                         <i class="fa-regular fa-calendar"></i> ${item.tanggal}
@@ -241,7 +345,7 @@ function renderNewsGrid() {
                 </div>
                 <div class="flex items-center justify-between pt-4 border-t border-gray-100">
                     <button type="button" class="text-forest font-bold hover:text-caramel transition flex items-center gap-2 group-hover:translate-x-2 text-left text-sm">
-                        Baca Selengkapnya <i class="fa-solid fa-arrow-right-long"></i>
+                        ${readMoreLabel} <i class="fa-solid fa-arrow-right-long"></i>
                     </button>
                     <span class="text-xs text-gray-400 font-medium"><i class="fa-regular fa-clock mr-1"></i>${item.waktuBaca || '4 Menit Baca'}</span>
                 </div>
@@ -319,6 +423,8 @@ function openNewsModal(identifier) {
     const article = findArticle(identifier);
     if (!article) return;
 
+    activeNewsId = article.id;
+
     const modal = document.getElementById('news-modal');
     if (!modal) return;
 
@@ -373,7 +479,7 @@ function openNewsModal(identifier) {
 
     // Render Artikel Lainnya
     const relatedContainer = document.getElementById('news-modal-related');
-    const list = window.BERITA_DATA || (typeof BERITA_DATA !== 'undefined' ? BERITA_DATA : []);
+    const list = getActiveNewsList();
     if (relatedContainer && list.length > 0) {
         const others = list.filter(b => b.id !== article.id);
         relatedContainer.innerHTML = others.map(other => `
@@ -400,6 +506,7 @@ function closeNewsModal() {
         modal.classList.remove('flex');
         document.body.style.overflow = '';
     }
+    activeNewsId = null;
 }
 
 // Berpindah antar artikel di dalam modal
@@ -442,7 +549,9 @@ function fallbackCopy(text, btn) {
 
 function showCopiedFeedback(btn) {
     const originalHTML = btn.innerHTML;
-    btn.innerHTML = '<i class="fa-solid fa-check text-green-500"></i> <span class="text-green-600 font-bold">Tersalin!</span>';
+    const dict = getDict(currentLang);
+    const copiedText = dict.newsCopied || 'Tersalin!';
+    btn.innerHTML = `<i class="fa-solid fa-check text-green-500"></i> <span class="text-green-600 font-bold">${copiedText}</span>`;
     setTimeout(() => {
         btn.innerHTML = originalHTML;
     }, 2000);

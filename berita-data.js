@@ -243,5 +243,239 @@ var BERITA_DATA = [
     }
 ];
 
-// Pastikan BERITA_DATA langsung dapat diakses global
+// Pastikan BERITA_DATA langsung dapat diakses global (Indonesia)
 window.BERITA_DATA = BERITA_DATA;
+
+// =============================================================================
+//  ENGLISH VERSION OF NEWS & EDUCATIONAL ARTICLES (FOR INTERNATIONAL MARKET)
+// =============================================================================
+var BERITA_DATA_EN = [
+    {
+        id: "berita-1",
+        kategori: "Health & Wellness",
+        kategoriIcon: "fa-heart-pulse",
+        tanggal: "10 Sep 2026",
+        waktuBaca: "4 Min Read",
+        penulis: "CoSweet Nutrition Education Team",
+        inisialPenulis: "CS",
+        keteranganPenulis: "Reviewed by Food Scientists • September 10, 2026",
+        gambar: "assets/berita/berita-manfaat-gula-kelapa.jpg",
+        captionGambar: "Natural coconut sugar retains essential micronutrients that are stripped away during refined cane sugar processing.",
+        judul: "Benefits of Organic Coconut Sugar vs. White Sugar for a Healthier Lifestyle",
+        ringkasan: "Discover the advantages of natural coconut sugar—featuring a low glycemic index, prebiotic inulin fiber, and rich essential minerals for steady daily energy.",
+        konten: [
+            {
+                tipe: "pembuka",
+                teks: "In recent years, global awareness of the health risks associated with excess refined sugar has grown rapidly. Organic coconut sugar from Banyumas, Indonesia has emerged as a premier natural sweetener that is far gentler on the body's metabolism."
+            },
+            {
+                tipe: "subjudul",
+                teks: "1. Low Glycemic Index (Low GI)"
+            },
+            {
+                tipe: "paragraf",
+                teks: "One of the greatest advantages of natural coconut sugar is its <strong>low Glycemic Index (GI) score of around 35</strong>, compared to refined white cane sugar which typically ranges between 65 and 70."
+            },
+            {
+                tipe: "highlight",
+                judul: "Why Does GI Matter?",
+                teks: "The Glycemic Index measures how quickly a food raises blood glucose levels. Low-GI foods are absorbed gradually, helping prevent sudden blood sugar spikes and subsequent energy crashes (<em>sugar crash</em>)."
+            },
+            {
+                tipe: "subjudul",
+                teks: "2. Rich in Prebiotic Inulin Fiber"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Organic coconut sugar naturally contains a soluble dietary fiber called <strong>Inulin</strong>. Inulin helps slow glucose absorption into the bloodstream while acting as nourishment for beneficial gut bacteria to support digestive wellness."
+            },
+            {
+                tipe: "subjudul",
+                teks: "3. Packed with Essential Minerals &amp; Antioxidants"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Unlike heavily refined white sugar that leaves behind only empty calories, minimally processed coconut sugar preserves valuable natural micronutrients:"
+            },
+            {
+                tipe: "list",
+                items: [
+                    "<strong>Potassium:</strong> Supports healthy blood pressure and electrolyte balance.",
+                    "<strong>Magnesium:</strong> Essential for nerve function, muscle relaxation, and energy metabolism.",
+                    "<strong>Iron &amp; Zinc:</strong> Supports immune defense and healthy red blood cell production.",
+                    "<strong>Polyphenols:</strong> Natural plant antioxidants that help combat free radicals."
+                ]
+            },
+            {
+                tipe: "subjudul",
+                teks: "4. Chemical-Free &amp; Sulfite-Free"
+            },
+            {
+                tipe: "paragraf",
+                teks: "<strong>CoSweet</strong> organic coconut sugar is crafted from pure Karanglewas coconut blossom nectar without synthetic bleaching agents, sulfite preservatives, or artificial additives—delivering a smooth, rich caramel taste."
+            },
+            {
+                tipe: "tips",
+                judul: "Daily Wellness Tip:",
+                icon: "fa-lightbulb",
+                teks: "Stir 1 teaspoon of CoSweet Coconut Sugar Powder into your morning black coffee, matcha, green tea, or warm ginger infusion for natural sweetness with peace of mind."
+            }
+        ]
+    },
+    {
+        id: "berita-2",
+        kategori: "Recipes & Baking",
+        kategoriIcon: "fa-cake-candles",
+        tanggal: "05 Sep 2026",
+        waktuBaca: "5 Min Read",
+        penulis: "CoSweet Pastry & R&D Chef",
+        inisialPenulis: "CK",
+        keteranganPenulis: "Healthy Kitchen Guide • September 05, 2026",
+        gambar: "assets/berita/berita-resep-kue.jpg",
+        captionGambar: "The warm caramel notes of natural coconut sugar add exceptional depth of flavor to wholesome homemade bakes.",
+        judul: "Practical Tips for Swapping Refined Sugar with Coconut Sugar in Healthy Baking",
+        ringkasan: "Want to bake healthier treats for your family or café menu? Here is your practical conversion guide for replacing white sugar with organic coconut sugar.",
+        konten: [
+            {
+                tipe: "pembuka",
+                teks: "Wholesome baking without sacrificing rich, indulgent flavor is easier than ever. CoSweet Organic Coconut Sugar Powder is the go-to companion for pastry chefs and home bakers looking to move away from refined white sugar."
+            },
+            {
+                tipe: "subjudul",
+                teks: "1. Effortless 1:1 Conversion Ratio"
+            },
+            {
+                tipe: "paragraf",
+                teks: "The best part? No complicated formulas needed! CoSweet crystalline coconut sugar matches the sweetness profile of standard granulated sugar, making it a simple <strong>1:1 swap (1 cup white sugar = 1 cup coconut sugar)</strong>."
+            },
+            {
+                tipe: "subjudul",
+                teks: "2. Warm Caramel &amp; Butterscotch Flavor Profile"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Coconut sugar does not taste strongly of coconut—instead, it offers a deep, warm <em>brown sugar</em> and <em>butterscotch</em> aroma that pairs wonderfully with:"
+            },
+            {
+                tipe: "list",
+                items: [
+                    "Fudgy Chocolate Brownies &amp; Soft Chocolate Chip Cookies",
+                    "Banana Bread &amp; Spiced Carrot Cake",
+                    "Apple Cinnamon Pie &amp; Whole-Grain Oatmeal Muffins",
+                    "Wholesome Caramel Sauce for Pancakes &amp; Waffles"
+                ]
+            },
+            {
+                tipe: "subjudul",
+                teks: "3. Watch Your Oven Temperature &amp; Caramelization"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Because coconut sugar caramelizes at a slightly lower temperature than pure sucrose, keep these two pro tips in mind for golden, even bakes:"
+            },
+            {
+                tipe: "grid-cards",
+                cards: [
+                    {
+                        icon: "fa-temperature-arrow-down",
+                        iconColor: "text-caramel",
+                        judul: "Lower Oven Temp Slightly",
+                        teks: "Reduce your oven temperature by 5°C–10°C (10°F–15°F) from standard recipes to ensure even baking without over-browning."
+                    },
+                    {
+                        icon: "fa-droplet",
+                        iconColor: "text-blue-500",
+                        judul: "Locks in Moisture",
+                        teks: "Coconut sugar retains moisture naturally, creating cookies with delightfully crisp edges and soft, chewy centers."
+                    }
+                ]
+            },
+            {
+                tipe: "subjudul",
+                teks: "4. Quick Recipe: Healthy Banana Muffins"
+            },
+            {
+                tipe: "resep",
+                judul: "Key Ingredients:",
+                bahan: [
+                    "3 ripe bananas (mashed)",
+                    "100g CoSweet Coconut Sugar Powder",
+                    "1 egg &amp; 60ml melted coconut oil",
+                    "150g whole-wheat flour or oat flour",
+                    "1 tsp ground cinnamon &amp; 1/2 tsp baking powder"
+                ],
+                catatan: "Bake at 175°C (350°F) for 20–25 minutes. Enjoy the irresistible warm caramel aroma straight from the oven!"
+            }
+        ]
+    },
+    {
+        id: "berita-3",
+        kategori: "Farmer Stories",
+        kategoriIcon: "fa-tree",
+        tanggal: "28 Aug 2026",
+        waktuBaca: "6 Min Read",
+        penulis: "CoSweet Farmer Empowerment Team",
+        inisialPenulis: "KB",
+        keteranganPenulis: "Field Report from Karanglewas • August 28, 2026",
+        gambar: "assets/berita/berita-penyadapan-nira.jpg",
+        captionGambar: "Early morning across the lush coconut groves of Karanglewas, Banyumas, where pure blossom nectar is harvested at dawn.",
+        judul: "Coconut Nectar Tapping in Karanglewas: Dedication &amp; Sweet Banyumas Heritage",
+        ringkasan: "Step inside the daily life of traditional coconut sap tappers in Karanglewas, Banyumas—whose dedication is the heart of CoSweet's export-grade quality.",
+        konten: [
+            {
+                tipe: "pembuka",
+                teks: "As dawn breaks over the western slopes of Banyumas, Central Java, the quiet morning air of Karanglewas comes alive with the footsteps of skilled coconut sap tappers (<em>penderes</em>). Their craftsmanship is where every golden crystal of CoSweet begins."
+            },
+            {
+                tipe: "subjudul",
+                teks: "1. Climbing 15–20 Meters Twice a Day"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Harvesting pure coconut blossom nectar requires remarkable stamina and precision. Every morning at dawn and again at dusk, farmers climb dozens of towering coconut palms with practiced agility and generations of local wisdom."
+            },
+            {
+                tipe: "paragraf",
+                teks: "Unopened coconut blossom buds are delicately sliced with a razor-sharp tapping knife, allowing crystal-clear sweet nectar to drip slowly into clean bamboo collection vessels (<em>pongkor</em>)."
+            },
+            {
+                tipe: "subjudul",
+                teks: "2. Hygienic &amp; 100% Sulfite-Free Innovation"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Fresh coconut nectar naturally ferments quickly when exposed to ambient microbes. Historically, conventional producers relied on chemical sodium metabisulfite to halt fermentation."
+            },
+            {
+                tipe: "highlight",
+                judul: "The CoSweet Natural Standard:",
+                teks: "CoSweet partner farmers are trained to use 100% botanical stabilizers—mangosteen rind extract, food-grade natural lime, and jackfruit wood sap—preserving fresh nectar pH naturally so the finished sugar is <strong>100% Organic &amp; Sulfite-Free</strong>."
+            },
+            {
+                tipe: "subjudul",
+                teks: "3. Gentle Evaporation into Golden Crystals"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Collected nectar is finely filtered and gently simmered in wide open pans over clean biomass heat for 3–4 hours with continuous stirring until moisture evaporates into a thick, aromatic caramel."
+            },
+            {
+                tipe: "paragraf",
+                teks: "The pan is then lifted off the heat and hand-stirred briskly using traditional coconut shells until fine, fragrant golden crystals form. Finally, the crystals are mesh-sieved and hygienically dried to under 2% moisture content for export stability."
+            },
+            {
+                tipe: "subjudul",
+                teks: "4. Uplifting the Banyumas Farming Community"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Founded by <strong>Elly Anggraeni in 2015</strong>, CoSweet operates on core <em>Fair Trade</em> values—offering fair, stable premium pricing, ongoing hygiene training, and welfare support for local coconut sap farmers across Karanglewas and Banyumas."
+            }
+        ]
+    }
+];
+
+window.BERITA_DATA_BY_LANG = {
+    id: BERITA_DATA,
+    en: BERITA_DATA_EN
+};
