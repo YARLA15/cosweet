@@ -19,6 +19,91 @@
 
 var BERITA_DATA = [
     {
+        id: "berita-ekspor",
+        kategori: "Ekspor Global",
+        kategoriIcon: "fa-earth-americas",
+        tanggal: "19 Des 2026",
+        waktuBaca: "5 Menit Baca",
+        penulis: "Tim Ekspor & Global Trade CoSweet",
+        inisialPenulis: "EX",
+        keteranganPenulis: "Kabar Ekspor CoSweet • 19 Desember 2026",
+        gambar: "assets/berita/ekspor/gudang-ekspor-cosweet.jpg",
+        captionGambar: "Ratusan karton gula kelapa organik CoSweet berlabel Product of Indonesia tertata rapi di gudang ekspor, siap diberangkatkan ke berbagai negara tujuan.",
+        judul: "Gula Kelapa CoSweet Tembus Pasar Ekspor: Dari Banyumas Menuju Amerika, Eropa, hingga Oseania",
+        ringkasan: "Bukti kualitas kelas dunia: gula kelapa alami CoSweet kini resmi menembus pasar ekspor ke Amerika Serikat (New Jersey), Prancis, Australia, New Zealand, Dominika, dan Meksiko.",
+        konten: [
+            {
+                tipe: "pembuka",
+                teks: "Sebuah tonggak sejarah membanggakan bagi UMKM asli Banyumas: <strong>CoSweet</strong> resmi memperluas jangkauan ekspor gula kelapa organik murni ke lintas benua—mulai dari <strong>Amerika Serikat (termasuk hub distribusi New Jersey), Prancis, Australia, New Zealand, Dominika, hingga Meksiko</strong>."
+            },
+            {
+                tipe: "subjudul",
+                teks: "1. Menjangkau 4 Kawasan Strategis Dunia"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Permintaan global terhadap pemanis alami berindeks glikemik rendah (<em>Low GI</em>) dan bebas bahan kimia terus meningkat pesat. Berkat konsistensi mutu serta kelengkapan sertifikasi internasional, produk gula kelapa CoSweet berhasil dipercaya oleh para importir, distributor bahan pangan organik, dan industri F&amp;B di berbagai negara tujuan:"
+            },
+            {
+                tipe: "list",
+                items: [
+                    "<strong>Amerika Utara (Amerika Serikat &amp; New Jersey, Meksiko):</strong> Memasok pasar ritel organik serta manufaktur makanan sehat, termasuk pengiriman reguler melalui jalur pelabuhan pantai timur di <strong>New Jersey</strong> dan kemasan ekspor berlabel <em>Azúcar de Coco</em> untuk pasar <strong>Meksiko</strong>.",
+                    "<strong>Karibia (Dominika):</strong> Memenuhi kebutuhan pemanis alami premium untuk sektor kuliner dan distribusi pangan di kawasan Karibia.",
+                    "<strong>Eropa (Prancis):</strong> Menjawab standar ketat konsumen Eropa yang mengutamakan produk organik bersertifikat EU Organic dan Fair Trade.",
+                    "<strong>Oseania (Australia &amp; New Zealand):</strong> Menjadi pilihan favorit bagi kafe, bakery sehat, dan konsumen gaya hidup organik di Australia serta Selandia Baru."
+                ]
+            },
+            {
+                tipe: "highlight",
+                judul: "Standar Ekspor Tanpa Kompromi:",
+                teks: "Setiap kontainer pengiriman CoSweet melalui kontrol kualitas berlapis—mulai dari kadar air di bawah 2%, standar higienitas <strong>HACCP &amp; ISO 22000</strong>, hingga kepatuhan sertifikasi <strong>USDA Organic, EU Organic, BIOSUISSE, Fair Trade, dan Halal</strong>."
+            },
+            {
+                tipe: "subjudul",
+                teks: "2. Dokumentasi Pengiriman &amp; Stuffing Kontainer Ekspor"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Seluruh proses pengemasan palet (<em>palletizing</em>), pelabelan batch ekspor (<em>traceability</em>), hingga pemuatan (<em>stuffing</em>) ke dalam kontainer laut 20 kaki dilakukan secara teliti langsung dari fasilitas produksi kami agar kualitas produk tetap prima sepanjang pelayaran internasional."
+            },
+            {
+                tipe: "galeri",
+                items: [
+                    {
+                        src: "assets/berita/ekspor/kontainer-ekspor-one.jpg",
+                        caption: "Tim CoSweet merayakan keberhasilan pemuatan kontainer ekspor Ocean Network Express (ONE)."
+                    },
+                    {
+                        src: "assets/berita/ekspor/pelepasan-ekspor-tim.jpg",
+                        caption: "Pelepasan muatan ekspor gula kelapa organik dalam kemasan palet bersegel rapi."
+                    },
+                    {
+                        src: "assets/berita/ekspor/palet-azucar-de-coco.jpg",
+                        caption: "Palet karton ekspor berlabel Azúcar de Coco yang siap dikirim ke pasar Amerika Latin."
+                    },
+                    {
+                        src: "assets/berita/ekspor/stuffing-kontainer-ekspor.jpg",
+                        caption: "Proses stuffing ratusan karton gula kelapa organik ke dalam kontainer pengiriman laut."
+                    }
+                ]
+            },
+            {
+                tipe: "subjudul",
+                teks: "3. Membawa Kesejahteraan bagi Penderes Lokal Banyumas"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Keberhasilan menembus pasar ekspor Amerika, Prancis, Australia, New Zealand, Dominika, Meksiko, hingga New Jersey bukan sekadar pencapaian bisnis, melainkan kemenangan bersama ratusan petani penderes kelapa di Karanglewas dan Banyumas. Setiap kilogram gula yang dikirim ke luar negeri turut membuka peluang ekonomi yang lebih stabil dan berkelanjutan bagi masyarakat desa."
+            },
+            {
+                tipe: "tips",
+                judul: "Tertarik Bermitra atau Impor Produk CoSweet?",
+                icon: "fa-ship",
+                teks: "CoSweet melayani pemesanan ekspor dalam kemasan bulk (karung 25kg), karton industri, maupun private label (OEM) dengan dokumen ekspor lengkap. Hubungi tim kami melalui tombol WhatsApp untuk permintaan sampel dan penawaran harga FOB/CIF."
+            }
+        ]
+    },
+    {
         id: "berita-1",
         kategori: "Kesehatan",
         kategoriIcon: "fa-heart-pulse",
@@ -250,6 +335,91 @@ window.BERITA_DATA = BERITA_DATA;
 //  ENGLISH VERSION OF NEWS & EDUCATIONAL ARTICLES (FOR INTERNATIONAL MARKET)
 // =============================================================================
 var BERITA_DATA_EN = [
+    {
+        id: "berita-ekspor",
+        kategori: "Global Export",
+        kategoriIcon: "fa-earth-americas",
+        tanggal: "19 Dec 2026",
+        waktuBaca: "5 Min Read",
+        penulis: "CoSweet Export & Global Trade Team",
+        inisialPenulis: "EX",
+        keteranganPenulis: "CoSweet Export Milestone • December 19, 2026",
+        gambar: "assets/berita/ekspor/gudang-ekspor-cosweet.jpg",
+        captionGambar: "Hundreds of export cartons of CoSweet Organic Coconut Sugar labeled Product of Indonesia, palletized and ready for international ocean freight.",
+        judul: "CoSweet Coconut Sugar Expands Globally: Exporting to the USA, France, Australia, New Zealand, Dominica & Mexico",
+        ringkasan: "A proud milestone for Indonesian organic agriculture: CoSweet now exports export-grade coconut sugar to the United States (New Jersey), France, Australia, New Zealand, Dominica, and Mexico.",
+        konten: [
+            {
+                tipe: "pembuka",
+                teks: "Marking a major international milestone from Banyumas, Central Java, <strong>CoSweet</strong> has successfully penetrated global export markets across four major regions—shipping pure organic coconut sugar to the <strong>United States (including the New Jersey distribution hub), France, Australia, New Zealand, Dominica, and Mexico</strong>."
+            },
+            {
+                tipe: "subjudul",
+                teks: "1. Reaching Key International Markets Across Continents"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Global demand for natural, low-glycemic (<em>Low GI</em>), unrefined sweeteners continues to surge. Backed by strict quality control and comprehensive international certifications, CoSweet has earned the trust of organic importers, distributors, and food manufacturers worldwide:"
+            },
+            {
+                tipe: "list",
+                items: [
+                    "<strong>North America (United States &amp; New Jersey, Mexico):</strong> Supplying organic retailers and health-food manufacturers, including regular East Coast port shipments into <strong>New Jersey</strong> and dedicated <em>Azúcar de Coco</em> export packaging for <strong>Mexico</strong>.",
+                    "<strong>Caribbean (Dominica):</strong> Delivering pure natural coconut sweeteners to meet growing culinary and retail demand across the Caribbean.",
+                    "<strong>Europe (France):</strong> Meeting rigorous European food safety and organic standards under EU Organic and Fair Trade compliance.",
+                    "<strong>Oceania (Australia &amp; New Zealand):</strong> Trusted by health-conscious cafés, artisan bakeries, and organic brands across Australia and New Zealand."
+                ]
+            },
+            {
+                tipe: "highlight",
+                judul: "Uncompromising Export Standards:",
+                teks: "Every export container undergoes multi-stage quality verification—maintaining moisture levels below 2%, <strong>HACCP &amp; ISO 22000</strong> food safety protocols, and full compliance with <strong>USDA Organic, EU Organic, BIOSUISSE, Fair Trade, and Halal</strong> certifications."
+            },
+            {
+                tipe: "subjudul",
+                teks: "2. Export Packing &amp; Container Loading Highlights"
+            },
+            {
+                tipe: "paragraf",
+                teks: "From hygienic palletizing and full batch-lot traceability labeling to 20ft ocean container stuffing, every shipment is carefully prepared at our facility to ensure peak freshness and aroma upon arrival at destination ports."
+            },
+            {
+                tipe: "galeri",
+                items: [
+                    {
+                        src: "assets/berita/ekspor/kontainer-ekspor-one.jpg",
+                        caption: "The CoSweet team celebrating the completion of an Ocean Network Express (ONE) export container shipment."
+                    },
+                    {
+                        src: "assets/berita/ekspor/pelepasan-ekspor-tim.jpg",
+                        caption: "Team send-off in front of a loaded container filled with shrink-wrapped export pallets."
+                    },
+                    {
+                        src: "assets/berita/ekspor/palet-azucar-de-coco.jpg",
+                        caption: "Export-ready pallet labeled Azúcar de Coco bound for Latin American markets."
+                    },
+                    {
+                        src: "assets/berita/ekspor/stuffing-kontainer-ekspor.jpg",
+                        caption: "Careful container stuffing of export-grade organic coconut sugar cartons for sea freight."
+                    }
+                ]
+            },
+            {
+                tipe: "subjudul",
+                teks: "3. Empowering Local Coconut Sap Farmers in Banyumas"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Reaching markets in the United States, New Jersey, France, Australia, New Zealand, Dominica, and Mexico is more than a commercial achievement—it is a shared victory for hundreds of local coconut sap farmers in Karanglewas, Banyumas. Every export shipment directly strengthens Fair Trade livelihoods and sustainable rural agriculture."
+            },
+            {
+                tipe: "tips",
+                judul: "Looking for an Export Partner or Private Label (OEM)?",
+                icon: "fa-ship",
+                teks: "CoSweet supplies bulk 25kg bags, export master cartons, and custom retail private-label packaging with complete export documentation (COA, Phytosanitary, COO, Organic Certificates). Reach out via WhatsApp for samples and FOB/CIF quotations."
+            }
+        ]
+    },
     {
         id: "berita-1",
         kategori: "Health & Wellness",

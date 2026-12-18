@@ -412,6 +412,18 @@ function renderKontenBlocks(konten) {
                         </ul>
                         ${block.catatan ? `<p class="text-sm text-gray-600 italic">${block.catatan}</p>` : ''}
                     </div>`;
+            case 'galeri':
+                return `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6">
+                        ${(block.items || []).map(img => `
+                            <figure class="rounded-2xl overflow-hidden border border-gray-100 bg-cream shadow-sm group">
+                                <div class="aspect-[4/3] overflow-hidden bg-gray-100">
+                                    <img src="${img.src}" alt="${img.caption || 'Dokumentasi Ekspor CoSweet'}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                </div>
+                                ${img.caption ? `<figcaption class="text-xs text-gray-600 px-3.5 py-2.5 leading-relaxed">${img.caption}</figcaption>` : ''}
+                            </figure>
+                        `).join('')}
+                    </div>`;
             default:
                 return block.teks ? `<p class="text-gray-700 leading-relaxed mb-4">${block.teks}</p>` : '';
         }
