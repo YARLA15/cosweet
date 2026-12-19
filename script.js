@@ -578,12 +578,9 @@ function showCopiedFeedback(btn) {
 // ==========================================
 // 12. INSTAGRAM FEED (@cosweetcosweet)
 // ==========================================
-// TIPS AUTO-SYNC LIVE:
-// Untuk sinkronisasi otomatis postingan terbaru dari Instagram @cosweetcosweet,
-// buat feed gratis di https://behold.so lalu tempel URL JSON-nya di beholdFeedUrl di bawah ini.
 const INSTAGRAM_CONFIG = {
     profileUrl: 'https://www.instagram.com/cosweetcosweet/',
-    beholdFeedUrl: '', // Contoh: 'https://feeds.behold.so/XXXXXXXXXXXX'
+    beholdFeedUrl: 'https://feeds.behold.so/Mhyl9qM7DVfBjuW5z8Id',
     fallbackPosts: [
         { image: 'assets/berita/ekspor/kontainer-ekspor-one.jpg', captionKey: 'igCaption1', num: '01' },
         { image: 'assets/berita/berita-penyadapan-nira.jpg', captionKey: 'igCaption2', num: '02' },
@@ -595,20 +592,35 @@ const INSTAGRAM_CONFIG = {
 
 let cachedLiveIgPosts = null;
 
+function resolveIgImageUrl(post) {
+    // Prioritaskan CDN behold.pictures (stabil, cepat, tidak kedaluwarsa & aman untuk VIDEO/Reels)
+    if (post.sizes) {
+        if (post.sizes.large && post.sizes.large.mediaUrl) return post.sizes.large.mediaUrl;
+        if (post.sizes.medium && post.sizes.medium.mediaUrl) return post.sizes.medium.mediaUrl;
+        if (post.sizes.full && post.sizes.full.mediaUrl) return post.sizes.full.mediaUrl;
+    }
+    if (post.thumbnailUrl) return post.thumbnailUrl;
+    if (post.mediaType === 'VIDEO') return '';
+    return post.mediaUrl || post.image || '';
+}
+
 function buildIgTile(post, idx, extraClass, dict, viewLabel) {
-    const caption = post.caption || (post.captionKey ? (dict[post.captionKey] || '') : '');
+    const caption = (post.caption || (post.captionKey ? (dict[post.captionKey] || '') : '')).trim();
     const link = post.permalink || INSTAGRAM_CONFIG.profileUrl;
-    const imgSrc = post.mediaUrl || post.thumbnailUrl || post.image;
-    const safeAlt = caption.replace(/"/g, '&quot;').slice(0, 120) || 'CoSweet Instagram Post';
+    const imgSrc = resolveIgImageUrl(post);
+    const safeAlt = caption.replace(/[\r\n]+/g, ' ').replace(/"/g, '&quot;').slice(0, 120) || 'CoSweet Instagram Post';
     const num = post.num || String(idx + 1).padStart(2, '0');
+    const isReel = post.mediaType === 'VIDEO';
+    const safeCaption = caption.replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
     return `
         <a href="${link}" target="_blank" rel="noopener noreferrer"
            class="ig-mosaic-tile rounded-lg ${extraClass}">
             <img src="${imgSrc}" alt="${safeAlt}" loading="lazy">
+            ${isReel ? '<span class="absolute top-3 left-3 font-mono text-[10px] uppercase tracking-[0.2em] text-white/95 bg-[#182914]/65 backdrop-blur-sm px-2 py-0.5 rounded-sm pointer-events-none">Reel</span>' : ''}
             <div class="ig-mosaic-overlay">
                 <span class="font-mono text-[10px] tracking-[0.22em] text-[#f2d282] mb-1.5">${num}</span>
-                <p class="text-xs sm:text-[13px] leading-relaxed line-clamp-3 mb-2">${caption}</p>
+                <p class="text-xs leading-relaxed line-clamp-3 mb-2">${safeCaption}</p>
                 <span class="text-[11px] font-semibold tracking-wide text-cream/90">
                     ${viewLabel} &nearr;
                 </span>
@@ -617,14 +629,26 @@ function buildIgTile(post, idx, extraClass, dict, viewLabel) {
     `;
 }
 
-function renderInstagramCards(posts) {
+function renderInstagramCards(posts, isLive = false) {
     const container = document.getElementById('instagram-feed-grid');
     if (!container || !posts.length) return;
 
     const dict = getDict(currentLang);
     const viewLabel = dict.igViewOnIg || 'Buka di Instagram';
-    const items = posts.slice(0, 5);
 
+    // Mode Live Behold: gunakan grid portrait 3:4 agar Reels (9:16) & Post (3:4) tampil utuh tanpa terpotong
+    if (isLive) {
+        const liveItems = posts.slice(0, 6);
+        container.innerHTML = `
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
+                ${liveItems.map((p, i) => buildIgTile(p, i, 'aspect-[3/4]', dict, viewLabel)).join('')}
+            </div>
+        `;
+        return;
+    }
+
+    // Mode Fallback (jika offline / API tidak terjangkau): mosaik editorial 5 foto
+    const items = posts.slice(0, 5);
     const lead = items[0];
     const rest = items.slice(1);
 
@@ -647,7 +671,7 @@ async function renderInstagramFeed() {
     // Jika URL live feed Behold.so sudah diisi, muat postingan real-time dari Instagram
     if (INSTAGRAM_CONFIG.beholdFeedUrl) {
         if (cachedLiveIgPosts && cachedLiveIgPosts.length) {
-            renderInstagramCards(cachedLiveIgPosts);
+            renderInstagramCards(cachedLiveIgPosts, true);
             return;
         }
         try {
@@ -657,7 +681,7 @@ async function renderInstagramFeed() {
                 const posts = Array.isArray(data) ? data : (data.posts || []);
                 if (posts.length > 0) {
                     cachedLiveIgPosts = posts;
-                    renderInstagramCards(posts);
+                    renderInstagramCards(posts, true);
                     return;
                 }
             }
@@ -666,7 +690,7 @@ async function renderInstagramFeed() {
         }
     }
 
-    renderInstagramCards(INSTAGRAM_CONFIG.fallbackPosts);
+    renderInstagramCards(INSTAGRAM_CONFIG.fallbackPosts, false);
 }
 
 // ==========================================
