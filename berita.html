@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2d4a22">
+    <meta name="application-name" content="CoSweet">
+    <title>Berita &amp; Edukasi | CoSweet</title>
+    <meta name="description" content="Artikel berita ekspor, edukasi nutrisi, resep sehat, dan cerita petani gula kelapa organik CoSweet dari Karanglewas, Banyumas.">
+    <!-- Favicon & App Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: '#2d4a22',
+                        sage: '#8a9a5b',
+                        cream: '#fdfbf7',
+                        caramel: '#c68e17',
+                        caramelDark: '#a6720f'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Merriweather', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Data Berita & Kamus 2 Bahasa -->
+    <script src="berita-data.js"></script>
+    <script src="i18n.js"></script>
+</head>
+<body class="bg-white font-sans text-gray-800 antialiased selection:bg-sage selection:text-white">
+
+    <!-- Minimal Clean Top Navbar -->
+    <header class="sticky top-0 w-full z-40 bg-cream/95 backdrop-blur-md border-b border-forest/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 gap-3">
+                <a href="index.html" class="flex items-center shrink-0">
+                    <div class="w-[130px] sm:w-[155px] h-12 sm:h-14 overflow-hidden flex items-center">
+                        <img src="assets/logo.png" alt="CoSweet Logo" class="w-full h-auto object-cover mix-blend-multiply">
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <a id="back-to-news-link" href="index.html#news" class="text-sm font-semibold text-forest hover:text-caramel transition inline-flex items-center gap-2 whitespace-nowrap">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                        <span id="back-to-news-text">Kembali ke Beranda</span>
+                    </a>
+
+                    <div class="lang-switcher flex items-center bg-forest/10 border border-forest/15 rounded-full p-0.5 shrink-0" role="group" aria-label="Language switcher">
+                        <button type="button" data-lang-btn="id" onclick="switchArticleLang('id')" class="lang-btn active px-2.5 py-1 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer">ID</button>
+                        <button type="button" data-lang-btn="en" onclick="switchArticleLang('en')" class="lang-btn px-2.5 py-1 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer">EN</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Article Reading View (Clean Centered Reference Layout) -->
+    <main class="pt-12 pb-20 sm:pt-16 sm:pb-24">
+        <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Centered Headline -->
+            <header class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+                <h1 id="article-title" class="text-2xl sm:text-3xl md:text-[2.35rem] font-extrabold text-gray-900 leading-[1.22] tracking-tight mb-4">
+                    Memuat artikel...
+                </h1>
+                <!-- Subtle Centered Byline (matches reference: "by  <author>   <date>") -->
+                <p class="text-xs sm:text-sm text-gray-500 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                    <span><span id="by-label">by</span> <strong id="article-author" class="font-semibold text-gray-700">CoSweet</strong></span>
+                    <span class="text-gray-300">•</span>
+                    <time id="article-date" class="text-gray-500"></time>
+                </p>
+            </header>
+
+            <!-- Centered Featured Image -->
+            <figure class="max-w-3xl mx-auto mb-10 sm:mb-12">
+                <div class="overflow-hidden rounded-xl bg-gray-100 shadow-sm border border-gray-100">
+                    <img id="article-image" src="" alt="" class="w-full max-h-[520px] object-cover block">
+                </div>
+                <figcaption id="article-caption" class="text-xs text-gray-500 text-center italic mt-3 leading-relaxed"></figcaption>
+            </figure>
+
+            <!-- Clean Readable Article Body -->
+            <div id="article-body" class="max-w-3xl mx-auto text-gray-700 text-[15.5px] sm:text-[17px] leading-[1.8]">
+                <!-- Rendered dynamically -->
+            </div>
+
+            <!-- Subtle Share Strip -->
+            <div class="max-w-3xl mx-auto border-t border-gray-200 mt-12 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <span id="share-label" class="text-sm font-semibold text-gray-700">Bagikan artikel ini:</span>
+                <div class="flex items-center gap-2.5">
+                    <a id="share-wa" href="#" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-[#25D366] hover:bg-[#1fa851] text-white flex items-center justify-center transition" title="WhatsApp">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                    </a>
+                    <a id="share-fb" href="#" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center transition" title="Facebook">
+                        <i class="fa-brands fa-facebook-f text-sm"></i>
+                    </a>
+                    <a id="share-x" href="#" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-gray-900 hover:bg-gray-700 text-white flex items-center justify-center transition" title="X">
+                        <i class="fa-brands fa-x-twitter text-sm"></i>
+                    </a>
+                    <button type="button" onclick="copyCurrentUrl(this)" class="px-3.5 h-9 rounded-full bg-gray-100 hover:bg-forest hover:text-white text-gray-700 text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer">
+                        <i class="fa-solid fa-link"></i>
+                        <span id="copy-label">Salin Link</span>
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <!-- Related News Section (Matches Reference Card Grid) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-20 pt-14 border-t border-gray-200">
+            <h2 id="related-heading" class="text-2xl sm:text-3xl font-bold text-gray-900 text-center mb-10">
+                Berita Lainnya
+            </h2>
+            <div id="related-articles-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+                <!-- Rendered dynamically -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#162710] text-gray-400 py-10 border-t border-forest/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <p>&copy; 2015–2026 CoSweet. All Rights Reserved.</p>
+            <div class="flex items-center gap-6">
+                <a href="index.html#home" class="hover:text-white transition">Home</a>
+                <a href="index.html#products" class="hover:text-white transition">Products</a>
+                <a href="index.html#contact" class="hover:text-white transition">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Quick-Contact Buttons (WhatsApp + Instagram, subtle right edge like reference) -->
+    <div class="fixed right-4 bottom-6 z-30 flex flex-col gap-2.5">
+        <a id="float-wa" href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"
+           class="w-11 h-11 rounded-full bg-[#25D366] hover:scale-105 text-white shadow-lg flex items-center justify-center transition"
+           aria-label="WhatsApp CoSweet">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+        </a>
+        <a href="https://www.instagram.com/cosweetcosweet/" target="_blank" rel="noopener noreferrer"
+           class="w-11 h-11 rounded-full bg-forest hover:bg-caramel hover:scale-105 text-white shadow-lg flex items-center justify-center transition"
+           aria-label="Instagram CoSweet">
+            <i class="fa-brands fa-instagram text-lg"></i>
+        </a>
+    </div>
+
+    <script>
+        let articleLang = 'id';
+        let articleId = 'berita-ekspor';
+
+        function getInitialParams() {
+            const params = new URLSearchParams(window.location.search);
+            const urlId = params.get('id');
+            const urlLang = (params.get('lang') || '').toLowerCase();
+            let savedLang = 'id';
+            try { savedLang = (localStorage.getItem('cosweet_lang') || 'id').toLowerCase(); } catch (e) {}
+            articleLang = (urlLang === 'en' || urlLang === 'id') ? urlLang : (savedLang === 'en' ? 'en' : 'id');
+            articleId = urlId || 'berita-ekspor';
+        }
+
+        function getNewsList(lang) {
+            const byLang = window.BERITA_DATA_BY_LANG;
+            return (byLang && byLang[lang]) ? byLang[lang] : (window.BERITA_DATA || []);
+        }
+
+        function renderArticleBlocks(konten, dateline) {
+            if (!Array.isArray(konten)) return '';
+            return konten.map((block, idx) => {
+                switch (block.tipe) {
+                    case 'pembuka': {
+                        const prefix = dateline ? `<strong class="text-gray-900 font-bold">${dateline}:</strong> ` : '';
+                        return `<p class="text-gray-700 leading-[1.85] mb-6">${prefix}${block.teks}</p>`;
+                    }
+                    case 'paragraf':
+                        return `<p class="text-gray-700 leading-[1.85] mb-6">${block.teks}</p>`;
+                    case 'subjudul':
+                        return `<h2 class="text-xl sm:text-2xl font-bold text-gray-900 pt-4 mb-3">${block.teks}</h2>`;
+                    case 'highlight':
+                        return `
+                            <div class="bg-cream border-l-4 border-forest p-5 rounded-r-xl my-6">
+                                <p class="text-[15px] sm:text-base text-gray-700 leading-relaxed">
+                                    ${block.judul ? `<strong class="text-forest">${block.judul}</strong> ` : ''}${block.teks}
+                                </p>
+                            </div>`;
+                    case 'list':
+                        return `
+                            <ul class="list-disc pl-6 space-y-2.5 text-gray-700 my-6 leading-relaxed">
+                                ${(block.items || []).map(li => `<li>${li}</li>`).join('')}
+                            </ul>`;
+                    case 'tips':
+                        return `
+                            <div class="bg-cream p-6 rounded-2xl border border-forest/15 my-8">
+                                <h3 class="font-bold text-forest text-lg mb-2 flex items-center gap-2">
+                                    <i class="fa-solid ${block.icon || 'fa-lightbulb'} text-caramel"></i> ${block.judul || ''}
+                                </h3>
+                                <p class="text-[15px] sm:text-base text-gray-700 leading-relaxed">${block.teks}</p>
+                            </div>`;
+                    case 'grid-cards':
+                        return `
+                            <div class="grid sm:grid-cols-2 gap-4 my-6">
+                                ${(block.cards || []).map(c => `
+                                    <div class="bg-cream p-5 rounded-xl border border-gray-200">
+                                        <h4 class="font-bold text-forest text-sm mb-1.5 flex items-center gap-2">
+                                            <i class="fa-solid ${c.icon} ${c.iconColor || 'text-caramel'}"></i> ${c.judul}
+                                        </h4>
+                                        <p class="text-sm text-gray-600 leading-relaxed">${c.teks}</p>
+                                    </div>
+                                `).join('')}
+                            </div>`;
+                    case 'resep':
+                        return `
+                            <div class="bg-cream p-6 rounded-2xl border border-forest/15 my-7">
+                                <p class="font-bold text-forest mb-2">${block.judul || 'Bahan-Bahan Utama:'}</p>
+                                <ul class="text-sm sm:text-[15px] text-gray-700 list-disc pl-5 space-y-1.5 mb-3">
+                                    ${(block.bahan || []).map(b => `<li>${b}</li>`).join('')}
+                                </ul>
+                                ${block.catatan ? `<p class="text-sm text-gray-600 italic">${block.catatan}</p>` : ''}
+                            </div>`;
+                    case 'galeri':
+                        return `
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-8">
+                                ${(block.items || []).map(img => `
+                                    <figure class="rounded-xl overflow-hidden border border-gray-100 bg-gray-50 shadow-sm group">
+                                        <div class="aspect-[4/3] overflow-hidden bg-gray-100">
+                                            <img src="${img.src}" alt="${img.caption || 'Dokumentasi CoSweet'}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                        </div>
+                                        ${img.caption ? `<figcaption class="text-xs text-gray-600 px-3.5 py-2.5 leading-relaxed">${img.caption}</figcaption>` : ''}
+                                    </figure>
+                                `).join('')}
+                            </div>`;
+                    default:
+                        return block.teks ? `<p class="text-gray-700 leading-[1.85] mb-5">${block.teks}</p>` : '';
+                }
+            }).join('');
+        }
+
+        function renderCardMarkup(item, lang, readMoreText) {
+            const tags = Array.isArray(item.tags) && item.tags.length ? item.tags.slice(0, 2) : [item.kategori];
+            return `
+                <a href="berita.html?id=${item.id}&lang=${lang}"
+                   class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-[0_2px_14px_rgba(0,0,0,0.05)] hover:shadow-[0_12px_32px_rgba(45,74,34,0.12)] transition-all duration-300 group flex flex-col">
+                    <div class="aspect-[16/10] overflow-hidden relative bg-gray-100">
+                        <img src="${item.gambar}" alt="${item.judul}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            ${tags.map((t, i) => `
+                                <span class="${i === 0 ? 'bg-forest' : 'bg-caramel'} text-white text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm">${t}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 class="font-bold text-[17px] text-gray-900 group-hover:text-forest transition leading-snug mb-3">
+                            ${item.judul}
+                        </h3>
+                        <p class="text-gray-500 text-sm leading-relaxed line-clamp-3 mb-5 flex-1">
+                            ${item.ringkasan}
+                        </p>
+                        <span class="text-sm font-semibold text-forest group-hover:text-caramel transition inline-flex items-center gap-1.5 mt-auto">
+                            ${readMoreText}
+                        </span>
+                    </div>
+                </a>
+            `;
+        }
+
+        function renderArticlePage() {
+            const list = getNewsList(articleLang);
+            const article = list.find(a => a.id === articleId) || list[0];
+            if (!article) return;
+
+            articleId = article.id;
+            const isEn = articleLang === 'en';
+            const dict = (window.COSWEET_I18N && window.COSWEET_I18N[articleLang]) || {};
+
+            document.documentElement.lang = articleLang;
+            document.title = `${article.judul.replace(/&amp;/g, '&')} | CoSweet`;
+
+            document.getElementById('back-to-news-text').textContent = isEn ? 'Back to Home' : 'Kembali ke Beranda';
+            document.getElementById('by-label').textContent = isEn ? 'by' : 'oleh';
+            document.getElementById('share-label').textContent = isEn ? 'Share this article:' : 'Bagikan artikel ini:';
+            document.getElementById('copy-label').textContent = isEn ? 'Copy Link' : 'Salin Link';
+            document.getElementById('related-heading').textContent = isEn ? 'More News & Stories' : 'Berita Lainnya';
+
+            document.getElementById('article-title').innerHTML = article.judul;
+            document.getElementById('article-author').textContent = article.penulis;
+            document.getElementById('article-date').textContent = article.tanggalLengkap || article.tanggal;
+
+            const imgEl = document.getElementById('article-image');
+            imgEl.src = article.gambar;
+            imgEl.alt = article.judul.replace(/&amp;/g, '&');
+            document.getElementById('article-caption').textContent = article.captionGambar || '';
+
+            document.getElementById('article-body').innerHTML = renderArticleBlocks(article.konten, article.dateline);
+
+            // Share URLs
+            const pageUrl = encodeURIComponent(window.location.href);
+            const encodedTitle = encodeURIComponent(article.judul.replace(/&amp;/g, '&'));
+            document.getElementById('share-wa').href = `https://wa.me/send?text=${encodedTitle}%20${pageUrl}`;
+            document.getElementById('share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
+            document.getElementById('share-x').href = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${pageUrl}`;
+
+            if (dict.waGeneral) {
+                document.getElementById('float-wa').href = `https://wa.me/6281234567890?text=${encodeURIComponent(dict.waGeneral)}`;
+            }
+
+            // Related articles grid
+            const readMoreText = isEn ? 'Read More' : 'Baca Selengkapnya';
+            const others = list.filter(a => a.id !== article.id);
+            document.getElementById('related-articles-grid').innerHTML = others.map(item => renderCardMarkup(item, articleLang, readMoreText)).join('');
+
+            // Language buttons active state
+            document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === articleLang);
+            });
+        }
+
+        function switchArticleLang(lang) {
+            if (lang !== 'id' && lang !== 'en') return;
+            articleLang = lang;
+            try { localStorage.setItem('cosweet_lang', lang); } catch (e) {}
+            const newUrl = `berita.html?id=${encodeURIComponent(articleId)}&lang=${lang}`;
+            window.history.replaceState({}, '', newUrl);
+            renderArticlePage();
+        }
+
+        function copyCurrentUrl(btn) {
+            const url = window.location.href;
+            const done = () => {
+                const label = document.getElementById('copy-label');
+                const orig = label.textContent;
+                label.textContent = articleLang === 'en' ? 'Copied!' : 'Tersalin!';
+                setTimeout(() => { label.textContent = orig; }, 1800);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(url).then(done).catch(done);
+            } else {
+                const inp = document.createElement('input');
+                inp.value = url;
+                document.body.appendChild(inp);
+                inp.select();
+                document.execCommand('copy');
+                document.body.removeChild(inp);
+                done();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            getInitialParams();
+            renderArticlePage();
+        });
+    </script>
+</body>
+</html>

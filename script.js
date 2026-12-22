@@ -318,7 +318,7 @@ function findArticle(identifier) {
     return list.find(b => b.id === identifier || b.id === 'berita-' + identifier) || list[0];
 }
 
-// Render daftar kartu berita di halaman utama (#news-grid) langsung dari berita-data.js
+// Render daftar kartu berita di halaman utama (#news-grid) mengikuti gaya kartu editorial bersih
 function renderNewsGrid() {
     const container = document.getElementById('news-grid');
     if (!container) return;
@@ -329,35 +329,34 @@ function renderNewsGrid() {
     const dict = getDict(currentLang);
     const readMoreLabel = dict.newsReadMore || 'Baca Selengkapnya';
 
-    container.innerHTML = list.map(item => `
-        <article class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl transition duration-300 group flex flex-col cursor-pointer" onclick="openNewsModal('${item.id}')">
-            <div class="h-56 overflow-hidden relative">
-                <img src="${item.gambar}" alt="${item.judul}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-forest font-bold px-3 py-1 rounded-md text-sm shadow-sm flex items-center gap-1.5">
-                    <i class="fa-solid ${item.kategoriIcon || 'fa-tag'} text-xs"></i> ${item.kategori}
+    container.innerHTML = list.map(item => {
+        const tags = Array.isArray(item.tags) && item.tags.length ? item.tags.slice(0, 2) : [item.kategori];
+        const articleHref = `berita.html?id=${encodeURIComponent(item.id)}&lang=${encodeURIComponent(currentLang)}`;
+
+        return `
+            <a href="${articleHref}" class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-[0_2px_14px_rgba(0,0,0,0.05)] hover:shadow-[0_14px_34px_rgba(45,74,34,0.12)] transition-all duration-300 group flex flex-col">
+                <div class="aspect-[16/10] overflow-hidden relative bg-gray-100">
+                    <img src="${item.gambar}" alt="${item.judul.replace(/"/g, '&quot;')}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                        ${tags.map((t, i) => `
+                            <span class="${i === 0 ? 'bg-forest' : 'bg-caramel'} text-white text-[11px] font-semibold px-3 py-1 rounded-full shadow-sm">${t}</span>
+                        `).join('')}
+                    </div>
                 </div>
-            </div>
-            <div class="p-6 lg:p-8 flex-1 flex flex-col justify-between">
-                <div>
-                    <p class="text-sage text-sm font-semibold mb-3 flex items-center gap-2">
-                        <i class="fa-regular fa-calendar"></i> ${item.tanggal}
-                    </p>
-                    <h3 class="font-bold text-xl text-forest mb-4 hover:text-caramel transition font-heading leading-snug">
+                <div class="p-6 flex-1 flex flex-col">
+                    <h3 class="font-bold text-[17px] text-gray-900 group-hover:text-forest transition leading-snug mb-3">
                         ${item.judul}
                     </h3>
-                    <p class="text-gray-600 text-sm mb-6 line-clamp-3 leading-relaxed">
+                    <p class="text-gray-500 text-sm leading-relaxed line-clamp-3 mb-5 flex-1">
                         ${item.ringkasan}
                     </p>
+                    <span class="text-sm font-semibold text-forest group-hover:text-caramel transition inline-flex items-center gap-1.5 mt-auto">
+                        ${readMoreLabel}
+                    </span>
                 </div>
-                <div class="flex items-center justify-between pt-4 border-t border-gray-100">
-                    <button type="button" class="text-forest font-bold hover:text-caramel transition flex items-center gap-2 group-hover:translate-x-2 text-left text-sm">
-                        ${readMoreLabel} <i class="fa-solid fa-arrow-right-long"></i>
-                    </button>
-                    <span class="text-xs text-gray-400 font-medium"><i class="fa-regular fa-clock mr-1"></i>${item.waktuBaca || '4 Menit Baca'}</span>
-                </div>
-            </div>
-        </article>
-    `).join('');
+            </a>
+        `;
+    }).join('');
 }
 
 // Render blok-blok isi konten artikel menjadi HTML rapi
