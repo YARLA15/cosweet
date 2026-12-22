@@ -104,11 +104,8 @@
                     <a id="share-wa" href="#" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-[#25D366] hover:bg-[#1fa851] text-white flex items-center justify-center transition" title="WhatsApp">
                         <i class="fa-brands fa-whatsapp text-base"></i>
                     </a>
-                    <a id="share-fb" href="#" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center transition" title="Facebook">
-                        <i class="fa-brands fa-facebook-f text-sm"></i>
-                    </a>
-                    <a id="share-x" href="#" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-gray-900 hover:bg-gray-700 text-white flex items-center justify-center transition" title="X">
-                        <i class="fa-brands fa-x-twitter text-sm"></i>
+                    <a id="share-ig" href="https://www.instagram.com/cosweetcosweet/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-forest hover:bg-caramel text-white flex items-center justify-center transition" title="Instagram @cosweetcosweet">
+                        <i class="fa-brands fa-instagram text-base"></i>
                     </a>
                     <button type="button" onclick="copyCurrentUrl(this)" class="px-3.5 h-9 rounded-full bg-gray-100 hover:bg-forest hover:text-white text-gray-700 text-xs font-semibold inline-flex items-center gap-1.5 transition cursor-pointer">
                         <i class="fa-solid fa-link"></i>
@@ -302,12 +299,10 @@
 
             document.getElementById('article-body').innerHTML = renderArticleBlocks(article.konten, article.dateline);
 
-            // Share URLs
+            // Share URLs (WhatsApp + Instagram)
             const pageUrl = encodeURIComponent(window.location.href);
             const encodedTitle = encodeURIComponent(article.judul.replace(/&amp;/g, '&'));
             document.getElementById('share-wa').href = `https://wa.me/send?text=${encodedTitle}%20${pageUrl}`;
-            document.getElementById('share-fb').href = `https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`;
-            document.getElementById('share-x').href = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${pageUrl}`;
 
             if (dict.waGeneral) {
                 document.getElementById('float-wa').href = `https://wa.me/6281234567890?text=${encodeURIComponent(dict.waGeneral)}`;

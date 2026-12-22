@@ -484,15 +484,11 @@ function openNewsModal(identifier) {
         bodyEl.innerHTML = renderKontenBlocks(article.konten);
     }
 
-    // Update Share Buttons
+    // Update Share Buttons (WhatsApp)
     const encodedTitle = encodeURIComponent(article.judul);
     const currentUrl = encodeURIComponent(window.location.href);
     const waShare = document.getElementById('news-modal-share-wa');
     if (waShare) waShare.href = `https://wa.me/send?text=${encodedTitle}%20-%20Baca%20di%20CoSweet!%20${currentUrl}`;
-    const fbShare = document.getElementById('news-modal-share-fb');
-    if (fbShare) fbShare.href = `https://www.facebook.com/sharer/sharer.php?u=${currentUrl}`;
-    const xShare = document.getElementById('news-modal-share-x');
-    if (xShare) xShare.href = `https://twitter.com/intent/tweet?text=${encodedTitle}`;
 
     // Render Artikel Lainnya
     const relatedContainer = document.getElementById('news-modal-related');
