@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cosweet.vercel.app/sitemap.xml
+Sitemap: https://www.cosweet.my.id/sitemap.xml
