@@ -97,20 +97,15 @@
                 <!-- Rendered dynamically -->
             </div>
 
-            <!-- Subtle Share Strip (WhatsApp Story + Chat + Instagram + Salin Link) -->
+            <!-- Subtle Share Strip (WhatsApp Link Preview seperti Kompas.com + Instagram + Salin Link) -->
             <div class="max-w-3xl mx-auto border-t border-gray-200 mt-12 pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <span id="share-label" class="text-sm font-semibold text-gray-700">Bagikan artikel ini:</span>
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <button type="button" id="share-wa-story" onclick="shareToWhatsAppStory(this)"
-                        class="px-3.5 h-9 rounded-full bg-[#25D366] hover:bg-[#1fa851] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition shadow-sm cursor-pointer"
-                        title="Buat &amp; Bagikan ke Story WhatsApp">
-                        <i class="fa-brands fa-whatsapp text-base"></i>
-                        <span id="wa-story-label">Story WA</span>
-                    </button>
                     <a id="share-wa" href="#" target="_blank" rel="noopener noreferrer"
-                        class="w-9 h-9 rounded-full bg-[#25D366]/15 hover:bg-[#25D366] text-[#188c43] hover:text-white flex items-center justify-center transition"
-                        title="Kirim ke WhatsApp (Chat / Status)">
+                        class="px-4 h-9 rounded-full bg-[#25D366] hover:bg-[#1fa851] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition shadow-sm"
+                        title="Bagikan link ke WhatsApp (Chat / Status)">
                         <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span id="wa-share-label">WhatsApp</span>
                     </a>
                     <a id="share-ig" href="https://www.instagram.com/cosweetcosweet/" target="_blank" rel="noopener noreferrer"
                         class="w-9 h-9 rounded-full bg-forest hover:bg-caramel text-white flex items-center justify-center transition"
@@ -124,8 +119,6 @@
                     </button>
                 </div>
             </div>
-            <!-- Toast feedback untuk Story WA -->
-            <p id="share-toast" class="max-w-3xl mx-auto hidden mt-3 text-xs text-forest bg-cream border border-forest/15 rounded-xl px-4 py-2.5 leading-relaxed"></p>
         </article>
 
         <!-- Related News Section (Matches Reference Card Grid) -->
@@ -284,6 +277,20 @@
             `;
         }
 
+        const SHARE_SLUGS = {
+            'berita-ekspor': 'ekspor',
+            'berita-1': 'manfaat-gula-kelapa',
+            'berita-2': 'tips-baking-sehat',
+            'berita-3': 'penyadapan-nira-karanglewas'
+        };
+
+        function getShareUrl(id, lang) {
+            const slug = SHARE_SLUGS[id];
+            if (!slug) return window.location.href;
+            const suffix = lang === 'en' ? '-en.html' : '.html';
+            return `https://www.cosweet.my.id/berita/${slug}${suffix}`;
+        }
+
         function renderArticlePage() {
             const list = getNewsList(articleLang);
             const article = list.find(a => a.id === articleId) || list[0];
@@ -300,7 +307,7 @@
             document.getElementById('back-to-news-text').textContent = isEn ? 'Back to Home' : 'Kembali ke Beranda';
             document.getElementById('by-label').textContent = isEn ? 'by' : 'oleh';
             document.getElementById('share-label').textContent = isEn ? 'Share this article:' : 'Bagikan artikel ini:';
-            document.getElementById('wa-story-label').textContent = isEn ? 'WA Status' : 'Story WA';
+            document.getElementById('wa-share-label').textContent = isEn ? 'Share to WhatsApp' : 'Bagikan ke WhatsApp';
             document.getElementById('copy-label').textContent = isEn ? 'Copy Link' : 'Salin Link';
             document.getElementById('related-heading').textContent = isEn ? 'More News & Stories' : 'Berita Lainnya';
 
@@ -315,10 +322,10 @@
 
             document.getElementById('article-body').innerHTML = renderArticleBlocks(article.konten, article.dateline);
 
-            // Share URLs: api.whatsapp.com/send mendukung pilih "Status Saya" (My Status) & chat di HP maupun Desktop
+            // Share sebagai LINK dengan Open Graph sampul berita (seperti Kompas.com di WhatsApp Status/Chat)
             const cleanTitle = article.judul.replace(/&amp;/g, '&');
-            const cleanSummary = (article.ringkasan || '').replace(/&amp;/g, '&');
-            const waText = `${cleanTitle}\n\n${cleanSummary}\n\n${isEn ? 'Read more' : 'Baca selengkapnya'}:\n${window.location.href}`;
+            const shareUrl = getShareUrl(article.id, articleLang);
+            const waText = `${cleanTitle}\n${shareUrl}`;
             document.getElementById('share-wa').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(waText)}`;
 
             if (dict.waGeneral) {
@@ -346,7 +353,7 @@
         }
 
         function copyCurrentUrl(btn) {
-            const url = window.location.href;
+            const url = getShareUrl(articleId, articleLang);
             const done = () => {
                 const label = document.getElementById('copy-label');
                 const orig = label.textContent;
@@ -363,248 +370,6 @@
                 document.execCommand('copy');
                 document.body.removeChild(inp);
                 done();
-            }
-        }
-
-        // Helper: toast feedback ringan di bawah tombol share
-        function showShareToast(msg) {
-            const el = document.getElementById('share-toast');
-            if (!el) return;
-            el.textContent = msg;
-            el.classList.remove('hidden');
-            clearTimeout(el._timer);
-            el._timer = setTimeout(() => el.classList.add('hidden'), 6500);
-        }
-
-        // Helper: gambar kotak rounded di canvas
-        function roundRectPath(ctx, x, y, w, h, r) {
-            ctx.beginPath();
-            ctx.moveTo(x + r, y);
-            ctx.lineTo(x + w - r, y);
-            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-            ctx.lineTo(x + w, y + h - r);
-            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-            ctx.lineTo(x + r, y + h);
-            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-            ctx.lineTo(x, y + r);
-            ctx.quadraticCurveTo(x, y, x + r, y);
-            ctx.closePath();
-        }
-
-        // Helper: bungkus teks multi-baris di canvas
-        function wrapCanvasText(ctx, text, maxWidth, maxLines) {
-            const words = (text || '').split(/\s+/);
-            const lines = [];
-            let line = '';
-            for (const word of words) {
-                const test = line ? `${line} ${word}` : word;
-                if (ctx.measureText(test).width > maxWidth && line) {
-                    lines.push(line);
-                    line = word;
-                    if (lines.length === maxLines - 1) break;
-                } else {
-                    line = test;
-                }
-            }
-            if (line) {
-                let last = line;
-                if (lines.length === maxLines - 1 && words.join(' ').length > [...lines, last].join(' ').length) {
-                    while (ctx.measureText(last + '...').width > maxWidth && last.length > 0) {
-                        last = last.slice(0, -1);
-                    }
-                    last += '...';
-                }
-                lines.push(last);
-            }
-            return lines;
-        }
-
-        function loadImageSafe(src) {
-            return new Promise((resolve) => {
-                const img = new Image();
-                img.crossOrigin = 'anonymous';
-                img.onload = () => resolve(img);
-                img.onerror = () => resolve(null);
-                img.src = src;
-            });
-        }
-
-        // Buat kartu Story 1080x1920 (9:16) untuk WhatsApp Status
-        async function buildStoryCardBlob(article) {
-            const W = 1080, H = 1920;
-            const canvas = document.createElement('canvas');
-            canvas.width = W;
-            canvas.height = H;
-            const ctx = canvas.getContext('2d');
-
-            // Background hijau hutan khas CoSweet
-            const bg = ctx.createLinearGradient(0, 0, 0, H);
-            bg.addColorStop(0, '#182b12');
-            bg.addColorStop(0.55, '#25401c');
-            bg.addColorStop(1, '#162710');
-            ctx.fillStyle = bg;
-            ctx.fillRect(0, 0, W, H);
-
-            // Bingkai tipis emas
-            ctx.strokeStyle = 'rgba(217, 178, 90, 0.35)';
-            ctx.lineWidth = 3;
-            roundRectPath(ctx, 48, 48, W - 96, H - 96, 36);
-            ctx.stroke();
-
-            // Header logo favicon + brand
-            const iconImg = await loadImageSafe('assets/favicon.png');
-            if (iconImg) {
-                ctx.save();
-                roundRectPath(ctx, 96, 108, 84, 84, 18);
-                ctx.clip();
-                ctx.drawImage(iconImg, 96, 108, 84, 84);
-                ctx.restore();
-            }
-            ctx.fillStyle = '#fdfbf7';
-            ctx.font = '700 40px Georgia, serif';
-            ctx.fillText('CoSweet', 202, 152);
-            ctx.fillStyle = '#d9b25a';
-            ctx.font = '600 22px Inter, Arial, sans-serif';
-            ctx.fillText(articleLang === 'en' ? 'ORGANIC COCONUT SUGAR' : 'GULA KELAPA ORGANIK', 202, 186);
-
-            // Cover foto artikel (aspect cover)
-            const coverX = 96, coverY = 250, coverW = W - 192, coverH = 660;
-            const coverImg = await loadImageSafe(article.gambar);
-            ctx.save();
-            roundRectPath(ctx, coverX, coverY, coverW, coverH, 32);
-            ctx.clip();
-            if (coverImg) {
-                const imgRatio = coverImg.width / coverImg.height;
-                const boxRatio = coverW / coverH;
-                let dw = coverW, dh = coverH, dx = coverX, dy = coverY;
-                if (imgRatio > boxRatio) {
-                    dw = coverH * imgRatio;
-                    dx = coverX - (dw - coverW) / 2;
-                } else {
-                    dh = coverW / imgRatio;
-                    dy = coverY - (dh - coverH) / 2;
-                }
-                ctx.drawImage(coverImg, dx, dy, dw, dh);
-            } else {
-                ctx.fillStyle = '#2d4a22';
-                ctx.fillRect(coverX, coverY, coverW, coverH);
-            }
-            ctx.restore();
-
-            // Tag pills
-            const tags = Array.isArray(article.tags) && article.tags.length ? article.tags.slice(0, 2) : [article.kategori];
-            let tagX = 96;
-            const tagY = 964;
-            ctx.font = '700 24px Inter, Arial, sans-serif';
-            tags.forEach((tag, i) => {
-                const label = tag.toUpperCase();
-                const tw = ctx.measureText(label).width + 48;
-                ctx.fillStyle = i === 0 ? '#3f6a30' : '#c68e17';
-                roundRectPath(ctx, tagX, tagY, tw, 52, 26);
-                ctx.fill();
-                ctx.fillStyle = '#fdfbf7';
-                ctx.fillText(label, tagX + 24, tagY + 34);
-                tagX += tw + 16;
-            });
-
-            // Judul artikel
-            const cleanTitle = (article.judul || '').replace(/&amp;/g, '&');
-            ctx.fillStyle = '#fdfbf7';
-            ctx.font = '700 54px Georgia, serif';
-            const titleLines = wrapCanvasText(ctx, cleanTitle, W - 192, 4);
-            let curY = 1096;
-            titleLines.forEach(line => {
-                ctx.fillText(line, 96, curY);
-                curY += 72;
-            });
-
-            // Ringkasan artikel
-            const cleanSummary = (article.ringkasan || '').replace(/&amp;/g, '&');
-            ctx.fillStyle = 'rgba(253, 251, 247, 0.8)';
-            ctx.font = '400 32px Inter, Arial, sans-serif';
-            const sumLines = wrapCanvasText(ctx, cleanSummary, W - 192, 4);
-            curY += 20;
-            sumLines.forEach(line => {
-                ctx.fillText(line, 96, curY);
-                curY += 48;
-            });
-
-            // Garis pemisah & footer CTA link
-            ctx.strokeStyle = 'rgba(253, 251, 247, 0.2)';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(96, 1690);
-            ctx.lineTo(W - 96, 1690);
-            ctx.stroke();
-
-            ctx.fillStyle = '#d9b25a';
-            ctx.font = '600 26px Inter, Arial, sans-serif';
-            ctx.fillText(articleLang === 'en' ? 'READ FULL STORY AT' : 'BACA SELENGKAPNYA DI', 96, 1756);
-
-            ctx.fillStyle = '#fdfbf7';
-            ctx.font = '700 38px Inter, Arial, sans-serif';
-            ctx.fillText('www.cosweet.my.id', 96, 1812);
-
-            return await new Promise(resolve => canvas.toBlob(resolve, 'image/png', 0.95));
-        }
-
-        // Bagikan langsung ke Story WhatsApp (Web Share API di HP / Download PNG + link di Desktop)
-        async function shareToWhatsAppStory(btn) {
-            if (!currentArticle) return;
-            const isEn = articleLang === 'en';
-            const labelEl = document.getElementById('wa-story-label');
-            const origLabel = labelEl.textContent;
-            labelEl.textContent = isEn ? 'Creating...' : 'Membuat...';
-            btn.disabled = true;
-
-            try {
-                const cleanTitle = (currentArticle.judul || '').replace(/&amp;/g, '&');
-                const shareUrl = window.location.href;
-                const shareText = `${cleanTitle}\n${shareUrl}`;
-                const blob = await buildStoryCardBlob(currentArticle);
-
-                if (blob) {
-                    const file = new File([blob], `cosweet-story-${currentArticle.id}.png`, { type: 'image/png' });
-
-                    // HP (Android / iOS): langsung buka menu Share -> pilih WhatsApp -> Status Saya
-                    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-                        await navigator.share({
-                            title: cleanTitle,
-                            text: shareText,
-                            files: [file]
-                        });
-                        showShareToast(isEn ? 'Story card shared! Choose WhatsApp → My Status.' : 'Gambar Story siap dibagikan! Pilih WhatsApp → Status Saya.');
-                        return;
-                    }
-
-                    // Desktop / browser tanpa file share: unduh gambar 9:16 otomatis + buka opsi WA
-                    const dlUrl = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = dlUrl;
-                    a.download = `cosweet-story-${currentArticle.id}.png`;
-                    document.body.appendChild(a);
-                    a.click();
-                    document.body.removeChild(a);
-                    setTimeout(() => URL.revokeObjectURL(dlUrl), 3000);
-
-                    showShareToast(
-                        isEn
-                            ? 'Story image (9:16) downloaded! Upload it to WhatsApp Status and paste the article link.'
-                            : 'Gambar Story (9:16) berhasil diunduh! Unggah ke Status WhatsApp lalu tempel link artikelnya.'
-                    );
-                } else {
-                    // Fallback terakhir: buka WhatsApp share link
-                    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
-                }
-            } catch (err) {
-                // User menutup sheet share -> abaikan tanpa error
-                if (err && err.name !== 'AbortError') {
-                    const shareText = `${(currentArticle.judul || '').replace(/&amp;/g, '&')}\n${window.location.href}`;
-                    window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer');
-                }
-            } finally {
-                labelEl.textContent = origLabel;
-                btn.disabled = false;
             }
         }
 
