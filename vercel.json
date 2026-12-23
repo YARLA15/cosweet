@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    { "source": "/berita/ekspor", "destination": "/berita/ekspor.html" },
+    { "source": "/berita/ekspor-en", "destination": "/berita/ekspor-en.html" },
+    { "source": "/berita/manfaat-gula-kelapa", "destination": "/berita/manfaat-gula-kelapa.html" },
+    { "source": "/berita/manfaat-gula-kelapa-en", "destination": "/berita/manfaat-gula-kelapa-en.html" },
+    { "source": "/berita/tips-baking-sehat", "destination": "/berita/tips-baking-sehat.html" },
+    { "source": "/berita/tips-baking-sehat-en", "destination": "/berita/tips-baking-sehat-en.html" },
+    { "source": "/berita/penyadapan-nira-karanglewas", "destination": "/berita/penyadapan-nira-karanglewas.html" },
+    { "source": "/berita/penyadapan-nira-karanglewas-en", "destination": "/berita/penyadapan-nira-karanglewas-en.html" }
+  ]
+}
