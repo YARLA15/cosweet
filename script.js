@@ -484,11 +484,11 @@ function openNewsModal(identifier) {
         bodyEl.innerHTML = renderKontenBlocks(article.konten);
     }
 
-    // Update Share Buttons (WhatsApp)
+    // Update Share Buttons (WhatsApp Chat / Status)
     const encodedTitle = encodeURIComponent(article.judul);
     const currentUrl = encodeURIComponent(window.location.href);
     const waShare = document.getElementById('news-modal-share-wa');
-    if (waShare) waShare.href = `https://wa.me/send?text=${encodedTitle}%20-%20Baca%20di%20CoSweet!%20${currentUrl}`;
+    if (waShare) waShare.href = `https://api.whatsapp.com/send?text=${encodedTitle}%0A%0A${currentUrl}`;
 
     // Render Artikel Lainnya
     const relatedContainer = document.getElementById('news-modal-related');
