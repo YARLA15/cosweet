@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/berita/kolaborasi-telkom-university", "destination": "/berita/kolaborasi-telkom-university.html" },
+    { "source": "/berita/kolaborasi-telkom-university-en", "destination": "/berita/kolaborasi-telkom-university-en.html" },
     { "source": "/berita/ekspor", "destination": "/berita/ekspor.html" },
     { "source": "/berita/ekspor-en", "destination": "/berita/ekspor-en.html" },
     { "source": "/berita/manfaat-gula-kelapa", "destination": "/berita/manfaat-gula-kelapa.html" },

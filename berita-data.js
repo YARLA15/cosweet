@@ -19,6 +19,80 @@
 
 var BERITA_DATA = [
     {
+        id: "berita-kolaborasi-telkom",
+        kategori: "Kolaborasi",
+        tags: ["Kolaborasi", "Komunitas"],
+        kategoriIcon: "fa-handshake",
+        tanggal: "23 Des 2026",
+        tanggalLengkap: "23 Desember 2026",
+        dateline: "",
+        waktuBaca: "4 Menit Baca",
+        penulis: "Tim Digitalisasi CoSweet & Telkom University",
+        inisialPenulis: "TU",
+        keteranganPenulis: "Kolaborasi Akademisi & UMKM • 23 Desember 2026",
+        gambar: "assets/berita/berita-kolaborasi-telkom.jpg",
+        captionGambar: "Foto bersama pemilik dan tim CoSweet dengan mahasiswa S1 Bisnis Digital Telkom University Purwokerto di area produksi CoSweet, Karanglewas, Banyumas.",
+        judul: "Kolaborasi Digitalisasi UMKM: Tim Mahasiswa Telkom University Dampingi CoSweet di Karanglewas",
+        ringkasan: "Sinergi mahasiswa S1 Bisnis Digital Telkom University Purwokerto bersama CoSweet memperkuat ekosistem digital gula kelapa organik Banyumas.",
+        konten: [
+            {
+                tipe: "pembuka",
+                teks: "<strong>KARANGLEWAS, BANYUMAS —</strong> Mahasiswa Program Studi S1 Bisnis Digital Telkom University Purwokerto mendampingi PT Sistema Organis Agrinaya (CoSweet) melalui proyek mata kuliah Manajemen Proyek Digital. Kunjungan lapangan dilakukan bersama pemilik CoSweet, Elly Anggraeni, dan tim produksi di Karanglewas, Banyumas, untuk menyelaraskan kebutuhan kanal daring dengan operasional usaha."
+            },
+            {
+                tipe: "paragraf",
+                teks: "Pendampingan ini mengarah pada penguatan identitas merek serta perluasan jangkauan gula kelapa organik Banyumas, termasuk varian granula dan kubus, bagi pembeli domestik maupun mitra ekspor."
+            },
+            {
+                tipe: "subjudul",
+                teks: "Fokus Pengembangan Ekosistem Digital"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Di bawah koordinasi <strong>Raynaldi Raton Racitra</strong> selaku manajer proyek, tim menyiapkan empat paket keluaran utama:"
+            },
+            {
+                tipe: "list",
+                items: [
+                    "<strong>Website profil dan katalog produk:</strong> pembaruan halaman resmi dengan katalog, informasi sertifikasi, rubrik berita (<em>Our News</em>), dukungan bahasa Indonesia dan Inggris, serta tautan WhatsApp.",
+                    "<strong>Strategi konten dan pemasaran digital:</strong> perumusan pilar konten edukatif untuk Instagram (<a href=\"https://www.instagram.com/cosweetcosweet/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-forest font-semibold underline underline-offset-2\">@cosweetcosweet</a>), naskah dan video pendek (Reels), serta acuan desain kampanye.",
+                    "<strong>Graphic Standard Manual (GSM):</strong> pedoman tata letak, tipografi, dan palet warna alami agar identitas visual konsisten di tiap kanal.",
+                    "<strong>Standard Operating Procedure (SOP):</strong> alur pengelolaan media sosial dan aset digital untuk keberlanjutan kerja tim internal mitra."
+                ]
+            },
+            {
+                tipe: "subjudul",
+                teks: "Sinergi Akademisi dan Pelaku Usaha"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Pertemuan di area produksi mempertemukan perencana konten, perancang antarmuka, dan pengembang web dengan kondisi kerja mitra, termasuk alur pengolahan nira kelapa dan standar mutu ekspor. Hasil penyelarasan ini menjadi dasar perapian katalog, pengujian tautan, serta serah terima panduan pada akhir periode proyek."
+            },
+            {
+                tipe: "galeri",
+                items: [
+                    {
+                        src: "assets/berita/berita-kolaborasi-telkom.jpg",
+                        caption: "Kebersamaan pemilik CoSweet, tim produksi, dan mahasiswa S1 Bisnis Digital Telkom University Purwokerto di Karanglewas."
+                    },
+                    {
+                        src: "assets/berita/kolaborasi-telkom-pose-c.jpg",
+                        caption: "Pose huruf \"C\" sebagai simbol dukungan ekosistem digital untuk CoSweet."
+                    }
+                ]
+            },
+            {
+                tipe: "paragraf",
+                teks: "Informasi produk dan kerja sama distribusi tersedia melalui WhatsApp (<a href=\"https://wa.me/6282243607877\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-forest font-semibold underline underline-offset-2\">+62 822 4360 7877</a>) atau akun Instagram <a href=\"https://www.instagram.com/cosweetcosweet/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-forest font-semibold underline underline-offset-2\">@cosweetcosweet</a>."
+            },
+            {
+                tipe: "highlight",
+                judul: "Tim Proyek Mahasiswa (S1 Bisnis Digital Telkom University Purwokerto):",
+                teks: "<br>• <strong>Manajer Proyek:</strong> Raynaldi Raton Racitra<br>• <strong>Anggota Tim:</strong> Adi Restu Pratama, Aditya Prasetyo T, Chesta Azami, Ghinaatha Dzaki A., Martina Tiara, Dian Puspita Sari, dan Mardiana N."
+            }
+        ]
+    },
+    {
         id: "berita-ekspor",
         kategori: "Ekspor Global",
         tags: ["Ekspor", "Global"],
@@ -347,6 +421,80 @@ window.BERITA_DATA = BERITA_DATA;
 //  ENGLISH VERSION OF NEWS & EDUCATIONAL ARTICLES (FOR INTERNATIONAL MARKET)
 // =============================================================================
 var BERITA_DATA_EN = [
+    {
+        id: "berita-kolaborasi-telkom",
+        kategori: "Collaboration",
+        tags: ["Collaboration", "Community"],
+        kategoriIcon: "fa-handshake",
+        tanggal: "23 Dec 2026",
+        tanggalLengkap: "December 23, 2026",
+        dateline: "",
+        waktuBaca: "4 Min Read",
+        penulis: "CoSweet & Telkom University Digitalization Team",
+        inisialPenulis: "TU",
+        keteranganPenulis: "University–MSME Collaboration • December 23, 2026",
+        gambar: "assets/berita/berita-kolaborasi-telkom.jpg",
+        captionGambar: "Group photo of CoSweet's owner and production team with Digital Business undergraduate students from Telkom University Purwokerto in Karanglewas, Banyumas.",
+        judul: "MSME Digitalization Collaboration: Telkom University Students Mentor CoSweet in Karanglewas",
+        ringkasan: "Digital Business students from Telkom University Purwokerto partner with CoSweet to strengthen the digital ecosystem of Banyumas organic coconut sugar.",
+        konten: [
+            {
+                tipe: "pembuka",
+                teks: "<strong>KARANGLEWAS, BANYUMAS —</strong> Undergraduate Digital Business students from Telkom University Purwokerto mentored PT Sistema Organis Agrinaya (CoSweet) as part of a Digital Project Management course. A field visit was carried out with CoSweet owner Elly Anggraeni and the production team in Karanglewas, Banyumas, to align digital channels with real-world operations."
+            },
+            {
+                tipe: "paragraf",
+                teks: "The mentoring initiative focuses on strengthening brand identity and expanding the reach of Banyumas organic coconut sugar—including granulated and cubed varieties—for both domestic buyers and international export partners."
+            },
+            {
+                tipe: "subjudul",
+                teks: "Digital Ecosystem Development Focus"
+            },
+            {
+                tipe: "paragraf",
+                teks: "Coordinated by <strong>Raynaldi Raton Racitra</strong> as Project Manager, the team prepared four core deliverables:"
+            },
+            {
+                tipe: "list",
+                items: [
+                    "<strong>Company profile &amp; product catalog website:</strong> upgrading the official site with product catalogs, certification details, the <em>Our News</em> section, Indonesian &amp; English language support, and direct WhatsApp links.",
+                    "<strong>Content &amp; digital marketing strategy:</strong> establishing educational content pillars for Instagram (<a href=\"https://www.instagram.com/cosweetcosweet/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-forest font-semibold underline underline-offset-2\">@cosweetcosweet</a>), short-form video scripts (Reels), and campaign design references.",
+                    "<strong>Graphic Standard Manual (GSM):</strong> defining layout, typography, and natural color palette guidelines to ensure consistent visual identity across every channel.",
+                    "<strong>Standard Operating Procedure (SOP):</strong> structuring social media and digital asset workflows for sustainable day-to-day execution by the partner's internal team."
+                ]
+            },
+            {
+                tipe: "subjudul",
+                teks: "Synergy Between Academia and Industry"
+            },
+            {
+                tipe: "paragraf",
+                teks: "The on-site session brought content planners, UI designers, and web developers directly into the production environment—observing coconut sap processing and export quality standards firsthand. These findings guided catalog refinement, link verification, and guideline handover at the end of the project."
+            },
+            {
+                tipe: "galeri",
+                items: [
+                    {
+                        src: "assets/berita/berita-kolaborasi-telkom.jpg",
+                        caption: "CoSweet's owner, production team, and Telkom University Purwokerto Digital Business students at the Karanglewas facility."
+                    },
+                    {
+                        src: "assets/berita/kolaborasi-telkom-pose-c.jpg",
+                        caption: "Forming the letter \"C\" in support of CoSweet's growing digital ecosystem."
+                    }
+                ]
+            },
+            {
+                tipe: "paragraf",
+                teks: "Product inquiries and distribution partnerships are available via WhatsApp (<a href=\"https://wa.me/6282243607877\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-forest font-semibold underline underline-offset-2\">+62 822 4360 7877</a>) or Instagram <a href=\"https://www.instagram.com/cosweetcosweet/\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-forest font-semibold underline underline-offset-2\">@cosweetcosweet</a>."
+            },
+            {
+                tipe: "highlight",
+                judul: "Student Project Team (Digital Business, Telkom University Purwokerto):",
+                teks: "<br>• <strong>Project Manager:</strong> Raynaldi Raton Racitra<br>• <strong>Team Members:</strong> Adi Restu Pratama, Aditya Prasetyo T, Chesta Azami, Ghinaatha Dzaki A., Martina Tiara, Dian Puspita Sari, and Mardiana N."
+            }
+        ]
+    },
     {
         id: "berita-ekspor",
         kategori: "Global Export",
